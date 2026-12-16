@@ -10,6 +10,13 @@ command -v node >/dev/null && node -e 'process.exit(Number(process.versions.node
 for tool in ffmpeg ffprobe yt-dlp python3 npm; do
   command -v "$tool" >/dev/null || echo "Chưa tìm thấy $tool. Một số tác vụ video sẽ bị giới hạn."
 done
+if command -v yt-dlp >/dev/null; then
+  ytv=$(yt-dlp --version 2>/dev/null | cut -c1-10)
+  ytd=$(date -j -f %Y.%m.%d "$ytv" +%s 2>/dev/null || date +%s)
+  if [ $(( ($(date +%s) - ytd) / 86400 )) -gt 60 ]; then
+    echo "yt-dlp bản $ytv đã cũ nên dễ lỗi tải YouTube 403. Cập nhật: brew upgrade yt-dlp (hoặc python3 -m pip install -U yt-dlp)."
+  fi
+fi
 if ! command -v claude >/dev/null && ! command -v codex >/dev/null && ! command -v agy >/dev/null; then
   echo 'Cần cài và đăng nhập một công cụ AI để dùng chat và dựng với AI.'
 fi

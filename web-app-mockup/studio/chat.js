@@ -3,6 +3,14 @@ window.createCutChat=function({el,ai,call,setup,confirmLink,projectReady,notifyC
   const hint='Enter để gửi · Shift + Enter để xuống dòng'
   const history=[],prompts=new Map(),uploads=new WeakMap()
   let run,current,pending=[],pinned=true
+  function clockText(ms){
+    const t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t/60)%60,sec=String(t%60).padStart(2,'0')
+    return h?h+':'+String(m).padStart(2,'0')+':'+sec:m+':'+sec
+  }
+  function durationText(ms){
+    const t=Math.max(1,Math.round(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t/60)%60,sec=t%60
+    return [h&&h+' giờ',m&&m+' phút',(sec||!h&&!m)&&sec+' giây'].filter(Boolean).join(' ')
+  }
   function node(tag,parent,text,cls){
     const n=document.createElement(tag)
     if(cls)n.className=cls
@@ -243,10 +251,11 @@ window.createCutChat=function({el,ai,call,setup,confirmLink,projectReady,notifyC
   function finish({error,stopped}){
     run.endPreview?.(error||stopped)
     cancelAnimationFrame(run.frame)
+    clearInterval(run.timer)
     for(const id of prompts.keys())dismiss(id)
     paint()
-    const {answer,body,status,text,attachments}=run
-    status.remove()
+    const {answer,body,progress,text,attachments}=run
+    progress.remove()
     if(!error&&!stopped){
       const links=new Set()
       for(const a of run.content.querySelectorAll('a[href]')){
@@ -259,7 +268,8 @@ window.createCutChat=function({el,ai,call,setup,confirmLink,projectReady,notifyC
         a.after(b)
       }
     }
-    if(error||stopped||!answer&&!run.job)node('div',body,error||(stopped?'Đã dừng trả lời.':'Đã hoàn tất.'),error?'error':'cf-chat-meta')
+    if(error)node('div',body,error,'error')
+    node('div',body,(error?'Lỗi sau ':stopped?'Đã dừng sau ':'Hoàn thành sau ')+durationText(Date.now()-run.started)+' · bắt đầu lúc '+run.startedAt,'cf-chat-meta cf-chat-duration')
     const actions=node('div',body,'','cf-chat-buttons')
     if(answer)copy(actions,answer)
     if(!run.job)button(actions,'Thử lại',()=>{if(!run&&!advanced())submit(text,attachments)})
@@ -329,8 +339,14 @@ window.createCutChat=function({el,ai,call,setup,confirmLink,projectReady,notifyC
     node('div',body,ai.name(),'cf-chat-meta')
     const steps=node('div',body,'','cf-steps')
     const content=node('div',body,'','cf-response')
-    const status=node('div',body,'Đang chuẩn bị…','cf-thinking')
-    run={text,attachments,body,steps,content,status,answer:'',job}
+    const progress=node('div',body,'','cf-chat-progress')
+    const status=node('div',progress,'Đang chuẩn bị…','cf-thinking')
+    const clock=node('span',progress,'0:00','cf-chat-clock')
+    const started=Date.now()
+    clock.title='Thời gian từ lúc gửi yêu cầu'
+    run={text,attachments,body,steps,content,status,progress,answer:'',job,started,
+      startedAt:new Date(started).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}),
+      timer:setInterval(()=>{clock.textContent=clockText(Date.now()-started)},1000)}
     if(!retry){input.value='';showFiles([])}
     updateSession()
     bottom(true)

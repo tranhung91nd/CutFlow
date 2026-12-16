@@ -150,7 +150,7 @@ export function createClaude(cwd, emit, resumeId) {
     effort = turn.effort
     const args = ['-p', '--verbose', '--input-format', 'stream-json', '--output-format', 'stream-json',
       '--include-partial-messages', '--permission-mode', 'manual', '--permission-prompts', 'host',
-      '--permission-prompt-tool', 'stdio', '--model', model, '--effort', effort]
+      '--permission-prompt-tool', 'stdio', '--tools', '', '--strict-mcp-config', '--model', model, '--effort', effort]
     if (session) args.push('--resume', session)
     const proc = child = spawn('claude', args, { cwd })
     proc.stderr.resume()

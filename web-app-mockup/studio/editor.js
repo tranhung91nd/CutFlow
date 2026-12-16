@@ -4,7 +4,6 @@ function createCutEditor(root,local){
   const el=id=>root.querySelector('#cf-'+id)
   const pick=q=>root.querySelector(q)
   const video=el('video'),still=el('still'),voice=el('voices'),listen=el('listen')
-  const resultVideo=el('ai-video')
   const skills=window.cutflowTemplates
   el('all').firstChild.nodeValue='Xem tất cả ('+skills.filter(s=>!s.reference).length+')'
   const neon='noi-7-talking-head-neon'
@@ -41,7 +40,6 @@ function createCutEditor(root,local){
   function save(){
     const {provider:engine,model,effort}=ai.value()
     const settings={mode:talking?'talking-head':'ad',skill:skills[current].id,wide:isWide(),voice:preferred,music,subtitles:subtitles(),quality:el('size').value,engine,model,effort}
-    syncLater()
     window.openai?.setWidgetState?.({modelContent:{...settings,voice:voiceLabel()},privateContent:settings})?.catch(()=>{})
   }
   function cards(active){
@@ -73,100 +71,15 @@ function createCutEditor(root,local){
     el('volume').setAttribute('aria-label',video.muted?'Bật tiếng':'Tắt tiếng')
     el('volume').disabled=silent
   }
-  let aiOutput,draftOutput,localJob,watching,baseForTune,aiTrim
-  let view='source',lastView='ai',version=0
-  const draftBase=()=>view==='draft'?draftOutput.base:view==='ai'?aiOutput:null
-  function showView(next){
-    view=next
-    const item=next==='ai'?aiOutput:next==='draft'?draftOutput:null
-    const waiting=!item&&!file&&watching?.waiting
-    const show=!!item
-    if(show){
-      lastView=next
-      if(resultVideo.getAttribute('src')!==item.url){
-        const playing=!resultVideo.paused
-        const time=resultVideo.currentTime
-        resultVideo.src=item.url
-        if(playing&&root.isConnected){
-          if(item.duration>time)resultVideo.currentTime=time
-          resultVideo.play().catch(()=>{})
-        }
-      }
-    }
-    pick('.cf-stage').classList.toggle('wide',item?.wide??isWide())
-    el('preview-wait').hidden=!waiting
-    const empty=!show&&!waiting&&noSourcePreview()
+  function showPreview(){
+    pick('.cf-stage').classList.toggle('wide',isWide())
+    const empty=noSourcePreview()
     el('preview-empty').hidden=!empty
-    el('preview-note').textContent=link?'Đã nhận link nguồn. Bạn có thể xem bản dựng khi AI bắt đầu xuất video.':
+    el('preview-note').textContent=link?'Đã nhận link nguồn. AI sẽ tải video khi bạn dán câu lệnh sang Claude Code hoặc Gemini.':
       talking?'Chọn video gốc ở bước đầu tiên để xem trước.':'Chọn video nguồn hoặc để AI tìm cảnh theo lời thoại.'
-    el('frame').hidden=!!waiting||empty
-    if(show){video.pause();audio.pause();song.pause()}
-    else resultVideo.pause()
-    resultVideo.hidden=!show
-    el('player').hidden=show||empty||!!waiting
-    const live=next==='ai'&&!item.final
-    el('kind').hidden=empty
-    el('kind').textContent=waiting?'Đang dựng':live?'AI · Xem thử':next==='ai'?'Bản AI':next==='draft'?'Bản nháp':file?'Video gốc':'Video mẫu'
-    el('kind').classList.toggle('live',!!waiting||live&&!!watching)
-    el('view-source').hidden=!(aiOutput||draftOutput)||!!waiting||noSourcePreview()
-    el('view-source').textContent=show?(file?'Xem gốc':'Xem mẫu'):lastView==='ai'?'Xem bản AI':'Xem nháp'
-    el('view-other').hidden=!aiOutput||!draftOutput||!show
-    el('view-other').textContent=next==='ai'?'Xem bản nháp':'Xem bản AI'
-    el('save-draft').hidden=next!=='draft'||!!draftOutput.saved
-    el('versions').hidden=el('view-other').hidden&&el('save-draft').hidden
-    el('render-hint').textContent=!local?.live?'Mở CutFlow bản mới để chỉnh sửa nhanh trên máy và xem thử khi AI đang dựng.':
-      waiting?'Bạn có thể tiếp tục nhắn yêu cầu trong chat.':
-      live?(watching?'Đây là một đoạn xem thử. Bản đầy đủ sẽ tự cập nhật khi AI xuất xong.':'Đây là đoạn xem thử gần nhất. Chưa có bản hoàn chỉnh.'):
-      next==='draft'?(draftOutput.saved?'Đã lưu một bản riêng vào kho video.':'Bản nháp trên máy · Bấm “Lưu vào kho” để giữ bản này.'):
-      next==='ai'?'Chọn “Chỉnh sửa nhanh” để tinh chỉnh bản này trên máy mà không gọi thêm AI.':
-      '“Chỉnh sửa nhanh” áp dụng các thiết lập cắt, khung hình và âm lượng trên máy. Dùng “Dựng với AI” để áp dụng mẫu.'
+    el('frame').hidden=el('player').hidden=el('kind').hidden=empty
+    el('kind').textContent=file?'Video gốc':'Video mẫu'
   }
-  function chooseView(next){
-    if(watching)watching.follow=next==='ai'
-    showView(next)
-  }
-  el('view-source').onclick=()=>chooseView(view==='source'?lastView:'source')
-  el('view-other').onclick=()=>chooseView(view==='draft'?'ai':'draft')
-  function watchPreview(config,job,text){
-    if(!local?.live||job&&!matchesJob(job))return
-    clearTimeout(syncTimer)
-    revision++
-    const turn=watching={waiting:!!job||/video|dựng|render|chỉnh|phụ đề|xuất phim/i.test(text),follow:true}
-    const selected=version
-    let timer,done=false,pending
-    showView(view)
-    async function poll(){
-      if(watching!==turn)return
-      try{
-        const clip=await call('livePreview',{file:config.previewFile})
-        if(watching!==turn||selected!==version||!clip)return
-        if(job&&!clip.final)job.hasPreview=true
-        if(!job&&clip.final&&!queue.current)el('task').hidden=true
-        if(clip.url!==aiOutput?.url){
-          aiOutput={...clip,final:done&&clip.final}
-          aiTrim={...defaultTrim}
-          turn.waiting=false
-          showView(turn.follow?'ai':view)
-        }else if(done&&clip.final){
-          aiOutput.final=true
-          showView(view)
-        }
-      }catch{}finally{
-        if(!done&&watching===turn)timer=setTimeout(()=>{pending=poll()},1500)
-      }
-    }
-    timer=setTimeout(()=>{pending=poll()},900)
-    return async failed=>{
-      done=true
-      clearTimeout(timer)
-      if(job)job.follow=turn.follow
-      if(!job&&!failed){await pending;await poll()}
-      if(watching!==turn)return
-      watching=null
-      showView(view)
-    }
-  }
-  resultVideo.onplay=()=>audio.pause()
   function selectSkill(id){
     current=id
     const selected=skills[id]
@@ -195,14 +108,7 @@ function createCutEditor(root,local){
     pick('.cf-preview').classList.add('local')
     el('frame').classList.toggle('cf-demo-portrait',!file)
     sound()
-    version++
-    watching=aiOutput=draftOutput=null
-    if(!localJob)el('local-task').hidden=true
-    if(resultVideo.hasAttribute('src')){
-      resultVideo.removeAttribute('src')
-      resultVideo.load()
-    }
-    showView('source')
+    showPreview()
     if(selected.poster)still.src=selected.poster
     else still.removeAttribute('src')
     showMessage('issue')
@@ -220,7 +126,7 @@ function createCutEditor(root,local){
       el(talking?'head-subs':'subs').checked=p.subtitles!==false
       el('size').value=p.quality==='720'?'720':'1080'
       pick('.cf-quality span').textContent=el('size').value+'p'
-      if((p.model||p.engine)&&!work?.active)ai.restore(p)
+      if(p.model||p.engine)ai.restore(p)
     }
     selectSkill(id===-1?0:id)
     updateAd()
@@ -230,7 +136,6 @@ function createCutEditor(root,local){
     if(!root.isConnected){pendingDialog=id;return}
     pendingDialog=null
     video.pause()
-    resultVideo.pause()
     audio.pause()
     el(id).showModal()
   }
@@ -352,7 +257,6 @@ function createCutEditor(root,local){
   listen.onclick=async()=>{
     if(!audio.paused){audio.pause();return}
     video.pause()
-    resultVideo.pause()
     audio.src=demos[voice.value]
     try{await audio.play()}catch(e){if(e.name!=='AbortError')showMessage('hint','Không phát được giọng mẫu trong trình duyệt này.')}
   }
@@ -395,7 +299,7 @@ function createCutEditor(root,local){
     el('expand').lastElementChild.hidden=!zoom
   }
   root.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&!pick('dialog[open]')&&!e.target.closest('#cf-terminal')&&pick('.zoom'))el('expand').click()
+    if(e.key==='Escape'&&!pick('dialog[open]')&&pick('.zoom'))el('expand').click()
   })
   let sourceMode='find'
   function chooseSource(mode){
@@ -406,14 +310,13 @@ function createCutEditor(root,local){
     el('paste').hidden=mode!=='paste'
     el('drop').hidden=mode!=='upload'
     showMessage('error')
-    syncLater()
   }
   for(const b of root.querySelectorAll('[data-source]'))b.onclick=()=>{
     chooseSource(b.dataset.source)
     if(sourceMode==='paste')el('url').focus()
     if(sourceMode==='find')el('find-text').focus()
   }
-  el('find-text').oninput=()=>{showMessage('error');syncLater()}
+  el('find-text').oninput=()=>showMessage('error')
   function attach(){
     const hasSource=!!(file||link)
     el('source').hidden=hasSource
@@ -425,7 +328,6 @@ function createCutEditor(root,local){
     el('url').value=''
     resetCut()
     selectSkill(current)
-    syncLater()
   }
   function addFile(item){
     if(!item)return
@@ -629,7 +531,6 @@ function createCutEditor(root,local){
     adDuration=contents?adSeconds():0
     writer.close()
     updateAd()
-    syncLater()
   }
   el('copy').onclick=async()=>{
     const copied=await copyText(el('prompt'))
@@ -646,16 +547,14 @@ function createCutEditor(root,local){
     el('omni').hidden=!items.length
   }).catch(()=>showMessage('hint','Chưa tải được thư viện OmniVoice. Hãy tải lại trang.')):null
   const tour=local?.chat?window.createTourSource(el,call,refreshWriter):null
-  const instructions='Mở CutFlow AI.command trên Mac để dùng chức năng này.'
   const track=el('track'),song=new Audio(),chatText=el('chat-text')
-  let musicFile=null,activeProject=false,syncTimer,proposal=null
+  let musicFile=null
   const defaultTrim={start:0,end:0,fit:false,sourceVolume:1,musicVolume:0.2}
   let trim={...defaultTrim}
   const head=window.createTalkingHead({el,time,video,openDialog,videoLink,showMessage,local,events,changed:()=>{
-    if(talking){tick();syncLater()}
+    if(talking)tick()
   }})
   const modes=new Map()
-  const adGreeting=pick('#cf-greeting p').textContent
   function switchMode(next){
     if(next===talking)return
     modes.set(talking,{current,file,link,sourceMode,url:el('url').value,music,musicFile,track:track.value,trim,muted})
@@ -684,7 +583,6 @@ function createCutEditor(root,local){
     el('source-label').textContent=talking?'Video gốc':'Nguồn video'
     const tabs=pick('#cf-source .cf-source-tabs')
     tabs.append(pick(talking?'[data-source=paste]':'[data-source=upload]'))
-    pick('#cf-greeting p').textContent=talking?'AI có thể giúp bạn chọn câu mở đầu, rút gọn lời nói và chèn cảnh minh họa.':adGreeting
     chooseSource(state.sourceMode||(talking?'upload':'find'))
     trim={...defaultTrim}
     attach()
@@ -692,30 +590,15 @@ function createCutEditor(root,local){
     if(state.trim)trim=state.trim
     video.style.objectFit=trim.fit?'contain':'cover'
     video.volume=trim.sourceVolume
-    proposal=null
-    el('proposal').hidden=true
   }
   el('ad-mode').onclick=()=>{switchMode(false);save()}
   el('head-mode').onclick=()=>{switchMode(true);save()}
   const message=(e)=>e?.message||String(e)
   const notifyChat=text=>showMessage('chat-status',text)
-  const work=call?window.createCutConsole(el('terminal'),call,onExit,events):null
-  function confirmAction(title,text,label,run){
-    el('confirm-label').textContent=title
-    el('confirm-message').textContent=text
-    el('ok').textContent=label
-    el('ok').onclick=()=>{el('confirm').close();run()}
-    openDialog('confirm')
-  }
   function updateSession(){
     if(chat)chat.refresh()
     queue.update()
-    if(!chat||work?.active){
-      el('insert').title=work?.active?'Dán yêu cầu rồi nhấn Enter trong phiên':'Mở phiên nâng cao'
-      el('insert').setAttribute('aria-label',el('insert').title)
-    }
-    ai.lock(chat?.busy?'Chờ AI trả lời hoặc dừng lượt này để đổi mô hình.':work?.active?'Đóng phiên để đổi mô hình hoặc mức suy luận.':
-      el('connect').disabled?'Đang mở phiên…':writer.hasAttribute('aria-busy')?'Đang viết lời thoại…':'')
+    ai.lock(chat?.busy?'Chờ AI trả lời hoặc dừng lượt này để đổi mô hình.':writer.hasAttribute('aria-busy')?'Đang viết lời thoại…':'')
   }
   function updateTrack(){
     const on=el('music').checked,raw=track.value.trim()
@@ -724,7 +607,7 @@ function createCutEditor(root,local){
     el('clear-song').hidden=!raw
     el('preview-song').hidden=!raw||(!musicFile&&!/^https?:\/\/.+\.(mp3|m4a|ogg|aac|wav)(\?|$)/i.test(raw))
     if(!on)song.pause()
-    showMessage('song-note',current===4?'Mẫu chèn lịch trình giữ âm thanh gốc.':on&&!raw?'Để trống để AI chọn nhạc khi dùng “Dựng với AI”.':on&&raw&&!musicFile&&el('preview-song').hidden?'AI sẽ tải nhạc từ link khi dựng.':'')
+    showMessage('song-note',current===4?'Mẫu chèn lịch trình giữ âm thanh gốc.':on&&!raw?'Để trống để AI tự chọn nhạc khi dựng.':on&&raw&&!musicFile&&el('preview-song').hidden?'AI sẽ tải nhạc từ link khi dựng.':'')
   }
   function removeSong(){
     song.pause()
@@ -746,15 +629,13 @@ function createCutEditor(root,local){
     song.src=URL.createObjectURL(item)
     e.target.value=''
     updateTrack()
-    syncLater()
   }
-  track.oninput=()=>{song.pause();updateTrack();syncLater()}
-  el('clear-song').onclick=()=>{removeSong();updateTrack();syncLater();track.focus()}
+  track.oninput=()=>{song.pause();updateTrack()}
+  el('clear-song').onclick=()=>{removeSong();updateTrack();track.focus()}
   song.onplay=song.onpause=()=>{el('preview-song').textContent=song.paused?'Nghe':'Dừng'}
   el('preview-song').onclick=async()=>{
     if(!song.paused){song.pause();return}
     video.pause()
-    resultVideo.pause()
     audio.pause()
     if(!musicFile)song.src=track.value.trim()
     try{await song.play()}catch{showMessage('song-note','Không nghe thử được link này. Hãy kiểm tra định dạng hoặc quyền truy cập.')}
@@ -815,20 +696,6 @@ function createCutEditor(root,local){
     if(broll)config.broll=broll
     return {source:videoKey,music:songKey,options,config}
   }
-  let revision=0
-  function syncLater(){
-    if(!activeProject||queue.current||chat?.busy)return
-    const version=++revision
-    clearTimeout(syncTimer)
-    syncTimer=setTimeout(async()=>{
-      try{
-        const payload=await setup()
-        if(version===revision)await call('sync',payload)
-      }catch(e){if(version===revision)notifyChat(message(e))}
-    },420)
-  }
-  edit.addEventListener('blur',syncLater)
-  el('use').addEventListener('click',syncLater)
   function confirmLink(includeReference=true){
     if(includeReference&&skills[current].reference&&!reference&&!el('ref-link').hidden&&refUrl.value.trim()&&!addReference()){
       el('reference').scrollIntoView({block:'nearest'})
@@ -863,392 +730,122 @@ function createCutEditor(root,local){
       cfg.skill===neon?'Đọc skillGuide của Talking Head Neon. Dùng node scripts/render.cjs BASE.mp4 PLAN.json OUTPUT.mp4 [AUDIO.mp4] của skill với video nền sạch, chưa chèn chữ và biểu tượng. Zoom dứt khoát theo nhịp nói. Giữ độ sáng gốc đến mép dưới, không phủ dải tối.'+(cfg.subtitles?
         ' Đồng bộ chữ in hoa trắng UTM Avo Bold và chữ nghiêng DejaVu Serif Bold Italic phát sáng màu cyan theo từng cụm lời. Chọn trong 8 biểu tượng SVG neon đã duyệt theo từng ý và đặt vào vùng trống, tránh mặt người nói.':
         ' Tắt phụ đề bằng cách đặt "subtitles":false và "cues":[] trong PLAN.json.'):'',
-      'Kiểm tra khung hình, nhịp chữ, tiếng và đồng bộ sau khi dựng. Lưu duy nhất bản hoàn chỉnh MP4 H.264/AAC '+(cfg.outputFile?'đúng đường dẫn '+cfg.outputFile:'vào renders/')+'. Không ghi đè nguồn hay bản cũ.',
-      'Khi có bản nháp đủ thời lượng, cập nhật previewFile. Nếu chạy lệnh nền, chờ xuất xong và kiểm tra hình, tiếng, thời lượng của tệp cuối bằng ffprobe trước khi kết thúc lượt. Nếu bị chặn hãy nêu lý do cụ thể.'
+      'Kiểm tra khung hình, nhịp chữ, tiếng và đồng bộ sau khi dựng. Lưu duy nhất bản hoàn chỉnh MP4 H.264/AAC vào renders/ của thư mục dự án. Không ghi đè nguồn hay bản cũ.',
+      'Nếu chạy lệnh nền, chờ xuất xong và kiểm tra hình, tiếng, thời lượng của tệp cuối bằng ffprobe trước khi kết thúc lượt. Nếu bị chặn hãy nêu lý do cụ thể.'
     ]
     return lines.filter(Boolean).join(String.fromCharCode(10))
   }
   function projectReady(){
-    activeProject=true
     el('folder').hidden=false
   }
   el('folder').onclick=()=>call('project').catch(e=>notifyChat(message(e)))
   const queue=window.initCutQueue({
-    root,local,events,el,openDialog,showMessage,renderNote,runAI,requestRender,resumeRender,revealChat,
-    stop:()=>chat.stopRender(),
+    root,local,events,el,openDialog,showMessage,
     get name(){return project.textContent},
     get mode(){return talking?'Talking Head':'Video quảng cáo'},
-    get aiStatus(){return chat?.needsReply?'AI cần xác nhận':chat?.busy?'AI đang xử lý':localJob?'Đang chỉnh sửa trên máy':work?.active?'Đang mở phiên AI':''},
-    pause(){video.pause();resultVideo.pause();audio.pause();song.pause()},
+    get aiStatus(){return chat?.busy?'AI đang viết lại câu lệnh':''},
+    pause(){video.pause();audio.pause();song.pause()},
     activate(){chat?.resize();if(pendingDialog)openDialog(pendingDialog)}
   })
-  function renderNote(note,error=false){
-    const job=queue.current
-    el('task').hidden=false
-    el('progress').hidden=!job
-    el('cancel').hidden=!job
-    if(job){
-      const {wide,quality}=job.config.options
-      el('render-spec').textContent=['Mẫu '+job.label,wide?'16:9':'9:16',quality+'p'].join(' · ')
-    }
-    el('render-state').textContent=note
-    el('render-state').classList.toggle('error',error)
-    if(error)notifyChat(note)
-  }
-  function matchesJob(job){
-    return file===job.file&&link===job.link&&skills[current].id===job.config.skill&&
-      activeReference()===job.reference&&job.config.mode===(talking?'talking-head':'ad')
-  }
-  function resumeRender(job){
-    if(queue.current||chat.busy||work?.active||el('build').disabled)return notifyChat('Hãy chờ tác vụ hiện tại hoàn tất.')
-    const {label,config,thread,choice}=job
-    if(!matchesJob(job)||chat.thread!==thread||ai.value().model!==choice.model)
-      return notifyChat('Hãy mở lại chat và mẫu dựng trước đó hoặc chọn Dựng với AI để dựng theo thiết lập mới.')
-    revealChat()
-    queue.addJob({file,link,reference:activeReference(),label,config:{...config},thread,choice,resume:true})
-  }
-  async function runAI(job){
-    const {config}=job
-    const folder=await call('sync',{config})
-    projectReady()
-    if(job.stopping)return {stopped:true}
-    const findOutput=async()=>(await call('library')).find(f=>f.bytes>0&&'renders/'+f.name===config.outputFile)
-    let item=job.resume&&await findOutput()
-    if(!item){
-      const prefix=job.resume?'Tiếp tục bản dựng trước trong dự án hiện tại. Kiểm tra lệnh nền và tận dụng bản nháp, tài nguyên đã có. Chỉ thực hiện các phần còn thiếu.\n':''
-      const result=await chat.submit(prefix+writeBrief(config),[],job)
-      if(result.error||result.stopped)return result
-      job.thread=chat.thread
-    }
-    job.checking=true
-    job.message='Đang kiểm tra video AI đã xuất…'
-    renderNote(job.message)
-    el('cancel').hidden=true
-    queue.update()
-    item ||= await findOutput()
-    if(!item&&local?.live&&!job.hasPreview&&!job.resume){
-      const clip=await call('livePreview',{file:config.previewFile})
-      if(clip&&!clip.final&&matchesJob(job)){
-        aiOutput=clip
-        aiTrim={...defaultTrim}
-        job.hasPreview=true
-        if(job.follow!==false)showView('ai')
-      }
-    }
-    if(!item&&(job.hasPreview||job.resume))return {partial:true}
-    if(!item)throw Error('Chưa tìm thấy bản AI của lượt này. Xem phản hồi trong chat.')
-    const path=await call('path',{value:'@library:'+item.id})
-    const canonical=value=>value.normalize().replace(/^\/private\/(tmp|var)\//,'/$1/')
-    if(canonical(path)!==canonical(folder+'/'+config.outputFile))throw Error('Tệp xuất không thuộc dự án này.')
-    const {duration,poster}=await call('preview',{id:item.id})
-    if(!(duration>0)||!poster)throw Error('Không đọc được hình ảnh từ video AI vừa xuất. Hãy kiểm tra trong chat.')
-    const url=await call('movie',{id:item.id})
-    if(matchesJob(job)&&config.options.wide===isWide()){
-      aiOutput={url,key:'@library:'+item.id,wide:config.options.wide,final:true,duration}
-      aiTrim={...defaultTrim}
-      showView(job.follow===false?view:'ai')
-    }
-    return {output:item.id}
-  }
-  async function requestRender(){
-    if(queue.current){el('queue-open').click();return}
+  async function createPrompt(){
     const build=el('build')
     if(build.disabled)return
-    try{
-      if(drive.busy||!confirmLink()){
-        if(refDrive.busy)notifyChat('Đang tải video tham chiếu từ Drive. Hãy bấm dựng khi tải xong.')
-        else if(!el('ref-error').hidden)notifyChat(el('ref-error').textContent)
-        else notifyChat(drive.busy?'Đang tải video từ Drive. Khi tải xong, hãy bấm Dựng với AI.':el('error').textContent)
-        return
-      }
-      if(skills[current].reference&&!reference){
-        showMessage('ref-error','Dán link hoặc tải tệp video tham chiếu để AI phân tích phong cách.')
-        if(el('ref-link').hidden)el('ref-pick').focus()
-        else refUrl.focus()
-        return
-      }
-      const search=searchSpec()
-      if(!sourceKey()&&(talking||!search||!(contents||notes||search.query))){
-        showMessage('error',talking?'Hãy chọn video gốc có giọng nói trước khi dựng.':'Chọn video hoặc dùng “AI tự tìm” với lời thoại hay mô tả cảnh.')
-        el('source-label').scrollIntoView({block:'nearest'})
-        return
-      }
-      showMessage('error')
-      const warning=talking&&head.validationMessage()
-      if(warning)return notifyChat(warning)
-      if(chat?.busy||work?.active||el('connect').disabled){
-        revealChat()
-        notifyChat(work?.active?'Đóng phiên nâng cao trước khi dựng với AI.':'Chờ AI trả lời hoặc dừng lượt hiện tại trước khi dựng.')
-        return
-      }
-      build.disabled=true
-      build.querySelector('span').textContent='Đang chuẩn bị…'
-      el('watch').hidden=true
-      const job={file,link,reference:activeReference(),label:skills[current].name,choice:ai.value(),thread:chat?.thread}
-      renderNote('Đang chuẩn bị nguồn cho mẫu '+job.label+'…')
-      const {config}=await setup()
-      if(!chat){
-        el('task').hidden=true
-        el('prompt').value=writeBrief(config)
-        el('guide').textContent=call?'Đưa vào chat để gửi yêu cầu trong phiên '+engine()+'.':instructions
-        pick('#cf-copy span').textContent='Sao chép lệnh'
-        el('to-chat').hidden=!call
-        openDialog('result')
-        return
-      }
-      config.outputFile='renders/CutFlow-'+config.skill+'-'+crypto.randomUUID().slice(0,8)+'.mp4'
-      clearTimeout(syncTimer)
-      revision++
+    if(chat?.busy){
       revealChat()
-      queue.addJob({...job,config})
-    }catch(e){renderNote('Chưa thể bắt đầu dựng. '+message(e),true)}
+      notifyChat('Chờ AI viết xong hoặc dừng lượt này trước khi tạo câu lệnh mới.')
+      return
+    }
+    if(drive.busy||!confirmLink()){
+      if(refDrive.busy)notifyChat('Đang tải video tham chiếu từ Drive. Hãy tạo câu lệnh khi tải xong.')
+      else if(!el('ref-error').hidden)notifyChat(el('ref-error').textContent)
+      else notifyChat(drive.busy?'Đang tải video từ Drive. Khi tải xong, hãy bấm Tạo câu lệnh.':el('error').textContent)
+      return
+    }
+    if(skills[current].reference&&!reference){
+      showMessage('ref-error','Dán link hoặc tải tệp video tham chiếu để AI phân tích phong cách.')
+      if(el('ref-link').hidden)el('ref-pick').focus()
+      else refUrl.focus()
+      return
+    }
+    const search=searchSpec()
+    if(!sourceKey()&&(talking||!search||!(contents||notes||search.query))){
+      showMessage('error',talking?'Hãy chọn video gốc có giọng nói trước khi tạo câu lệnh.':'Chọn video hoặc dùng “AI tự tìm” với lời thoại hay mô tả cảnh.')
+      el('source-label').scrollIntoView({block:'nearest'})
+      notifyChat(el('error').textContent)
+      return
+    }
+    showMessage('error')
+    const warning=talking&&head.validationMessage()
+    if(warning)return notifyChat(warning)
+    build.disabled=true
+    build.querySelector('span').textContent='Đang tạo…'
+    try{
+      const {config}=await setup()
+      const folder=call?await call('sync',{config}):''
+      if(folder)projectReady()
+      const text=[folder&&'Làm việc trong thư mục dự án: '+folder,writeBrief(config)].filter(Boolean).join(String.fromCharCode(10))
+      if(chat){
+        revealChat()
+        chat.showPrompt(text,skills[current].name)
+      }else{
+        el('prompt').value=text
+        el('guide').textContent='Sao chép rồi dán vào Claude Code hoặc Gemini để dựng video.'
+        pick('#cf-copy span').textContent='Sao chép lệnh'
+        openDialog('result')
+      }
+      return text
+    }catch(e){notifyChat('Chưa tạo được câu lệnh. '+message(e))}
     finally{
-      if(build.disabled){build.disabled=false;queue.update()}
+      build.disabled=false
+      build.querySelector('span').textContent='Tạo câu lệnh'
     }
   }
-  el('build').onclick=requestRender
-  const percent=n=>Math.round(n*100)+'%'
+  el('build').onclick=el('greet-prompt').onclick=createPrompt
   function showLevels(){
     el('original-pct').value=el('original').value+'%'
     el('track-pct').value=el('track-volume').value+'%'
   }
   el('original').oninput=el('track-volume').oninput=showLevels
-  function showTune(change={}){
-    baseForTune=draftBase()
-    const settings={...(baseForTune?aiTrim:trim),...change}
-    el('in').value=settings.start
-    el('out').value=settings.end||''
-    el('fit').checked=settings.fit
-    el('original').value=Math.round(settings.sourceVolume*100)
-    el('track-volume').value=Math.round(settings.musicVolume*100)
-    el('volume-label').textContent=baseForTune?'Âm lượng bản AI':'Âm thanh gốc'
-    el('track-volume').parentElement.hidden=!!baseForTune
+  function showTune(){
+    el('in').value=trim.start
+    el('out').value=trim.end||''
+    el('fit').checked=trim.fit
+    el('original').value=Math.round(trim.sourceVolume*100)
+    el('track-volume').value=Math.round(trim.musicVolume*100)
     showLevels()
     showMessage('tune-error')
-    el('tune-note').textContent=Object.keys(change).length?'Kiểm tra đề xuất của AI trước khi áp dụng.':
-      baseForTune?'Tinh chỉnh '+(baseForTune.final?'bản AI':'đoạn xem thử')+' trên máy. Giọng và nhạc đã được trộn chung.':
-      '“Chỉnh sửa nhanh” dùng video gốc và nhạc bạn đã chọn. Không gọi AI, không thêm phụ đề hay hiệu ứng.'
-    el('rebuild').disabled=!!localJob||!local?.live
     openDialog('tune')
   }
-  el('settings').onclick=()=>showTune()
-  function saveTune(sync=true){
+  el('settings').onclick=showTune
+  el('keep').onclick=()=>{
     const start=Number(el('in').value),end=Number(el('out').value)
-    const length=baseForTune?baseForTune.duration:file?video.duration:0
+    const length=file?video.duration:0
     if(start<0||end<0||end&&end<=start||length&&start>=length){
       showMessage('tune-error','Kiểm tra lại mốc cắt. Điểm bắt đầu cần nằm trong video và trước điểm kết thúc.')
-      return false
+      return
     }
-    const settings={start,end,fit:el('fit').checked,sourceVolume:el('original').value/100,musicVolume:el('track-volume').value/100}
-    if(baseForTune)aiTrim=settings
-    else{
-      trim=settings
-      video.style.objectFit=trim.fit?'contain':'cover'
-      video.volume=trim.sourceVolume
-      if(file&&duration())video.currentTime=start
-      if(sync)syncLater()
-    }
+    trim={start,end,fit:el('fit').checked,sourceVolume:el('original').value/100,musicVolume:el('track-volume').value/100}
+    video.style.objectFit=trim.fit?'contain':'cover'
+    video.volume=trim.sourceVolume
+    if(file&&duration())video.currentTime=start
     el('tune').close()
-    proposal=null
-    el('proposal').hidden=true
-    return true
-  }
-  el('keep').onclick=()=>saveTune()
-  el('rebuild').onclick=()=>{if(saveTune(false))makeDraft(baseForTune)}
-  el('render').onclick=()=>makeDraft(draftBase())
-  el('render').disabled=!local?.live
-  function localNote(text,error=false){
-    el('local-task').hidden=!text
-    el('local-progress').hidden=el('local-cancel').hidden=!localJob
-    el('local-state').textContent=text
-    el('local-state').classList.toggle('error',error)
-    el('render').disabled=el('rebuild').disabled=!!localJob
-  }
-  async function makeDraft(base){
-    if(localJob||!local?.live)return
-    if(!base&&(drive.busy||!confirmLink(false)))return
-    if(!base&&!sourceKey()){
-      localNote('Chọn video gốc, bản AI hoặc video từ kho để chỉnh sửa nhanh.',true)
-      el('source-label').scrollIntoView({block:'nearest'})
-      return
-    }
-    const options={...(base?aiTrim:trim),wide:base?.wide??isWide(),quality:Number(el('size').value)}
-    const task=localJob={base,wide:options.wide,version}
-    el('local-progress').removeAttribute('value')
-    localNote('Đang chuẩn bị bản nháp…')
-    queue.update()
-    try{
-      const music=base?'':musicKey()
-      const [src,track]=await Promise.all([
-        base?base.key:file instanceof File?local.upload(file):sourceKey(),
-        music&&musicFile?local.upload(musicFile):music
-      ])
-      if(task!==localJob)return
-      task.sent=true
-      await call('draft',{manual:true,source:src,music:track,options,config:{name:project.textContent}})
-      projectReady()
-    }catch(e){if(task===localJob)events.cutRenderEvent({state:'error',message:message(e)})}
-  }
-  events.cutRenderEvent=e=>{
-    if(!localJob)return
-    if(e.state==='running'){
-      el('local-progress').value=e.progress
-      localNote(e.message+' '+percent(e.progress))
-      return
-    }
-    const task=localJob
-    localJob=null
-    if(e.state==='done'&&task.version===version&&e.url){
-      draftOutput={url:e.url,base:task.base,wide:task.wide}
-      localNote('')
-      chooseView('draft')
-    }else localNote(e.state==='done'?'Đã tạo bản nháp cho nguồn trước.':e.message,e.state==='error')
-    queue.update()
-  }
-  el('local-cancel').onclick=async()=>{
-    if(!localJob)return
-    if(!localJob.sent)return events.cutRenderEvent({state:'cancelled',message:'Đã hủy bản nháp.'})
-    try{await call('cancel')}catch(e){localNote(message(e),true)}
-  }
-  el('save-draft').onclick=async()=>{
-    const item=draftOutput
-    if(!item||item.saved)return
-    el('save-draft').disabled=true
-    try{
-      await call('saveDraft',{url:item.url})
-      item.saved=true
-      if(draftOutput===item){localNote('');showView(view)}
-    }catch(e){localNote(message(e),true)}
-    finally{el('save-draft').disabled=false}
   }
   video.addEventListener('timeupdate',()=>{
     if(!video.paused&&trim.end&&video.currentTime>=trim.end)video.pause()
   })
   video.addEventListener('play',()=>{if(video.currentTime<trim.start||trim.end&&video.currentTime>=trim.end)video.currentTime=trim.start})
-  el('proposal').onclick=()=>showTune(proposal)
-  setInterval(async()=>{
-    if(!root.isConnected||!activeProject||(!work?.active&&!chat?.started)||document.hidden)return
-    try{
-      const changes=await call('edits')
-      if(!changes)return
-      const allowed=Object.keys(trim).filter(k=>typeof changes[k]===typeof trim[k])
-      if(!allowed.length)return
-      proposal=Object.fromEntries(allowed.map(k=>[k,changes[k]]))
-      el('proposal').hidden=false
-    }catch(e){notifyChat(message(e))}
-  },2000)
   function revealChat(){
     pick('.cf-layout').classList.remove('zoom')
     if(root.clientWidth<1190)el('chat').scrollIntoView({block:'center'})
   }
-  el('enlarge-chat').onclick=()=>{root.classList.toggle('chat-large');work?.fit()}
-  if(local?.chat)chat=window.createCutChat({
-    el,ai,call,setup,confirmLink,projectReady,notifyChat,updateSession,updateAd,openDialog,local,
-    videoLink,useVideo,watchPreview,
-    advanced:()=>work.active||el('connect').disabled
-  })
-  async function findVideos(){
-    const input=el(talking?'broll-query':'find-text'),query=input.value.trim()
-    const error=talking?'broll-error':'error'
-    if(!query&&!(talking?head.speech().segments.length:contents)){
-      showMessage(error,talking?'Hãy mô tả cảnh cần tìm hoặc chờ chép xong lời từ video gốc.':'Mô tả cảnh cần tìm hoặc áp dụng lời thoại để AI tìm theo nội dung.')
-      input.focus()
-      return
-    }
-    if(!chat||work.active||chat.busy||el('connect').disabled){
-      showMessage(error,work?.active?'Đóng phiên nâng cao để tìm video trong chat.':chat?'Chờ AI trả lời hoặc dừng lượt hiện tại.':'Mở bản web CutFlow có Chat AI để tìm video.')
-      return
-    }
-    showMessage(error)
-    revealChat()
-    const request=(talking?'Giữ video gốc. Tìm cảnh minh họa phù hợp từng mốc lời nói':'Tìm nguồn video')+' trên TikTok và YouTube theo '+(query?'mô tả sau: '+query:'lời thoại trong cutflow.json')+
-      '\nƯu tiên nhiều lượt xem và thích/tim, loại cảnh có chữ chèn. Dùng quy trình videoSearch trong cutflow.json. Trả tối đa 3 nguồn phù hợp dưới dạng [tên video](link trực tiếp), kèm số liệu và kết quả kiểm tra. Chưa dựng video.'
-    await chat.submit(request,[])
-  }
-  el('find-go').onclick=findVideos
-  el('broll-go').onclick=findVideos
-  function useVideo(url,mode){
-    if(!videoLink(url))return
-    if(talking!==(mode==='talking-head')){
-      notifyChat('Hãy chuyển sang '+(talking?'Video quảng cáo':'Talking Head')+' để dùng video này.')
-      return
-    }
-    if(talking){
-      head.useVideo(url)
-      notifyChat('Đã chọn cảnh minh họa. Video gốc được giữ nguyên.')
-      return
-    }
-    const apply=()=>{
-      if(file)el('remove').click()
-      chooseSource('paste')
-      el('url').value=url
-      addLink()
-      notifyChat(drive.busy?'Đang tải video từ Google Drive…':'Đã chọn nguồn video. Bấm “Dựng với AI” để bắt đầu.')
-    }
-    if(file||link)confirmAction('Thay nguồn video?','Tệp gốc và các bản dựng đã lưu vẫn được giữ.','Thay nguồn',apply)
-    else apply()
-  }
-  function onExit(code){
-    el('greeting').hidden=false
-    el('terminal').hidden=true
-    el('session').hidden=true
-    updateSession()
-    notifyChat(code&&code!==129?'Phiên kết thúc với mã '+code+'. Kiểm tra đăng nhập trước khi mở lại.':'Phiên đã đóng. Tệp dự án vẫn được lưu trên máy.')
-  }
-  async function connect(){
-    revealChat()
-    if(!work){notifyChat(instructions);return}
-    if(work.active){work.focus();return}
-    if(chat?.busy||el('connect').disabled||!confirmLink())return
-    el('connect').disabled=true
-    updateSession()
-    try{
-      const {config}=await setup()
-      el('greeting').hidden=true
-      el('terminal').hidden=false
-      el('session').hidden=false
-      el('connected').textContent='Nâng cao · '+engine()
-      await work.start(ai.value(),config)
-      projectReady()
-      work.focus()
-      notifyChat('Khi phiên sẵn sàng, dán yêu cầu rồi nhấn Enter để gửi.')
-    }catch(e){onExit(1);notifyChat(message(e))}
-    finally{el('connect').disabled=false;updateSession()}
-  }
-  el('connect').onclick=connect
-  el('disconnect').onclick=()=>confirmAction('Đóng phiên '+engine()+'?','Tác vụ đang chạy trong phiên này có thể bị dừng.','Đóng phiên',()=>work.stop())
-  const contextLine='Đọc cutflow.json trong thư mục hiện tại và áp dụng cho dự án này.'
-  el('context').onclick=()=>{
-    if(!chatText.value.includes(contextLine))chatText.value=contextLine+' '+chatText.value
-    chatText.focus()
-  }
+  el('enlarge-chat').onclick=()=>root.classList.toggle('chat-large')
+  if(local?.chat)chat=window.createCutChat({el,ai,call,brief:createPrompt,notifyChat,updateSession,updateAd,openDialog,local})
   el('ideas').querySelectorAll('button').forEach(b=>b.onclick=()=>{
     chatText.value=b.textContent+'.'
     chat?.resize()
     chatText.focus()
   })
-  el('to-chat').onclick=()=>{
-    chatText.value=el('prompt').value
-    el('result').close()
-    if(chat&&!work.active){revealChat();chat.resize();chatText.focus();notifyChat('Kiểm tra yêu cầu rồi nhấn Enter để gửi.')}
-    else if(work?.active){revealChat();chatText.focus();notifyChat('Bấm mũi tên để dán yêu cầu. Kiểm tra nội dung rồi nhấn Enter trong phiên.')}
-    else connect()
-  }
-  el('insert').onclick=async()=>{
-    if(chat&&!work.active){await chat.submit();return}
-    if(!work?.active){await connect();return}
-    const value=chatText.value.trim()
-    if(!value){work.focus();return}
-    if(!confirmLink())return
-    try{
-      await call('sync',await setup())
-      const prefix=value.includes('cutflow.json')?'':contextLine+' '
-      await work.paste(prefix+value)
-      chatText.value=''
-      work.focus()
-      notifyChat('Kiểm tra yêu cầu trong phiên rồi nhấn Enter. Nhấn Esc để ngắt tác vụ AI nếu được hỗ trợ.')
-    }catch(e){notifyChat(message(e))}
-  }
+  el('insert').onclick=()=>chat?.submit()
   chatText.onkeydown=e=>{
     if(e.key!=='Enter'||e.shiftKey||e.isComposing)return
     e.preventDefault()

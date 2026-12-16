@@ -10,7 +10,6 @@ import { randomUUID } from 'node:crypto'
 import { createInterface } from 'node:readline'
 import { pipeline } from 'node:stream/promises'
 import { createChat } from './chat.mjs'
-import { manualDraft, watchProject } from './preview.mjs'
 import { fetchTour } from './tour.mjs'
 import { omniVoices } from './voices.mjs'
 import { transcribe } from './speech.mjs'
@@ -32,8 +31,8 @@ if(process.env.CUTFLOW_PROJECTS)projectsRoot=process.env.CUTFLOW_PROJECTS
 fs.mkdirSync(projectsRoot,{recursive:true,mode:0o700})
 const types = {'.js':'text/javascript', '.css':'text/css', '.woff2':'font/woff2', '.webp':'image/webp', '.wav':'audio/wav',
   '.mp4':'video/mp4', '.m4v':'video/mp4', '.webm':'video/webm', '.mov':'video/quicktime', '.mp3':'audio/mpeg'}
-const actions = new Set(['voices','library','sources','importSource','storage','chooseStorage','pause','resume','preview','movie','reveal','playNative','path','project','sync','edits',
-  'draft','saveDraft','livePreview','cancel','start','stop','keys','resize','writeAd','readTour','transcribe','driveVideo','chatSend','chatStop','chatReply','chatSteer','aiTools','aiLogin'])
+const actions = new Set(['voices','library','sources','importSource','storage','chooseStorage','preview','movie','reveal','playNative','path','project','sync',
+  'writeAd','readTour','transcribe','driveVideo','chatSend','chatStop','chatSteer','aiTools','aiLogin'])
 const portable=process.env.CUTFLOW_PORTABLE==='1' || process.platform!=='darwin'
 const sources = fs.readdirSync('native').filter(n=>n.endsWith('.swift')).map(n=>'native/'+n)
 if(!portable)execFileSync('/usr/bin/swiftc',['-D','WEB_BRIDGE','-swift-version','5',...sources,'-o',worker],{stdio:'inherit'})
@@ -46,11 +45,10 @@ function publish(session,msg){
 
 function connect(session) {
   const folder=join(root,session.token)
-  session.beginPreview=(cwd,config)=>{session.preview=watchProject(cwd,config,session,folder,media)}
   fs.mkdirSync(folder,{recursive:true,mode:0o700})
   if(portable){
     session.proc={}
-    const bridge=portableBridge(folder,session,media,msg=>publish(session,msg))
+    const bridge=portableBridge(folder)
     session.call=data=>bridge({...data,projectsRoot})
     return
   }
@@ -68,12 +66,6 @@ function connect(session) {
   createInterface({input:proc.stdout}).on('line',line=>{
     let msg
     try{ msg=JSON.parse(line) }catch{ return }
-    if(msg.event==='render'&&msg.value.state==='done'&&session.manual){
-      try{
-        session.draft=manualDraft(msg.value.path,session.token,media)
-        msg.value.url=session.draft.url
-      }catch(e){msg.value={state:'error',message:e.message}}
-    }
     if(msg.event)return publish(session,msg)
     const job=waiting.get(msg.id)
     if(!job)return
@@ -221,14 +213,6 @@ export const server=http.createServer(async(req,res)=>{
     if(data.action==='storage')return json(200,{result:projectsRoot})
     if(data.action==='aiTools')return json(200,{result:await aiTools()})
     if(data.action==='aiLogin')return json(200,{result:await openLogin(data.id)})
-    if(data.action==='livePreview')return json(200,{result:await s.preview?.(data.file)||null})
-    if(data.action==='draft')s.manual=data.manual===true
-    if(data.action==='saveDraft'){
-      if(!s.draft||s.draft.url!==data.url)throw Error('Hãy chọn bản nháp mới nhất.')
-      const result=s.draft.save()
-      s.draft=null
-      return json(200,{result})
-    }
     if(data.action==='chooseStorage'){
       if(portable)throw Error('Trong chế độ đa nền tảng, đặt biến CUTFLOW_PROJECTS rồi mở lại CutFlow.')
       const script='try\nreturn POSIX path of (choose folder with prompt "Chọn nơi lưu thư mục CutFlow Projects")\non error number -128\nreturn ""\nend try'
@@ -285,8 +269,8 @@ export const server=http.createServer(async(req,res)=>{
       return json(200,{result})
     }
     if(data.action.startsWith('chat')){
-      s.chat??=createChat(value=>publish(s,{event:'chat',value}))
-      const action={chatSend:'send',chatReply:'reply',chatStop:'stop',chatSteer:'steer'}[data.action]
+      s.chat??=createChat(value=>publish(s,{event:'chat',value}),join(root,s.token,'prompt'))
+      const action={chatSend:'send',chatStop:'stop',chatSteer:'steer'}[data.action]
       return json(200,{result:await s.chat[action](data,s)})
     }
     let result=await s.call(data)
@@ -309,7 +293,7 @@ setInterval(()=>{
     if(s.events)s.events.write(': keep-alive\n\n')
     else if(Date.now()-s.last>1800000){
       s.chat?.close()
-      s.proc?.stdin?.end();s.abortRender?.()
+      s.proc?.stdin?.end()
       sessions.delete(key)
       for(const k of media.keys())if(k.startsWith('/media/'+key+'/'))media.delete(k)
       fs.rmSync(join(root,key),{recursive:true,force:true})
@@ -317,7 +301,7 @@ setInterval(()=>{
   }
 },20000).unref()
 function stop(){
-  for(const s of sessions.values()){s.speech?.abort();s.chat?.close();s.events?.end();s.proc?.stdin?.end();s.abortRender?.()}
+  for(const s of sessions.values()){s.speech?.abort();s.chat?.close();s.events?.end();s.proc?.stdin?.end()}
   server.close()
   server.closeAllConnections()
 }

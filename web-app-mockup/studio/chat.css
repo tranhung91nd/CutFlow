@@ -13,7 +13,6 @@
   & #cf-messages article:last-child{margin-bottom:0}
   & .cf-user-msg{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
   & .cf-user-text{background:var(--tint);padding:10px 15px;border-radius:19px 19px 5px 19px;max-width:88%;white-space:pre-wrap}
-  & .cf-user-title{display:block;margin-bottom:6px}
   & .cf-chat-meta,& .cf-thinking{font-size:12px;display:flex;gap:7px;color:var(--note);align-items:center;margin-bottom:6px;font-weight:540}
   & .cf-chat-meta:first-child::before{content:"";border-radius:4px;display:block;width:10px;height:10px;transform:rotate(45deg);background:linear-gradient(120deg,#ad89ff,#6442ae)}
   & .cf-thinking{margin-top:8px}
@@ -30,8 +29,6 @@
   & .cf-response :is(ul,ol){padding-left:21px}
   & .cf-response li+li{margin-top:4px}
   & .cf-response :is(a,span[title]){color:var(--violet);text-decoration:underline;text-underline-offset:3px}
-  & .cf-response .cf-use-video{margin:0 0 2px 7px;padding:4px 9px;font-size:12px;font-weight:620;line-height:1.5;border-radius:9px;background:var(--soft);color:var(--violet)}
-  & .cf-response .cf-use-video:hover{background:var(--cta);color:white}
   & .cf-response code{font:var(--mono);background:var(--bg);border-radius:5px;padding:2px 4px}
   & .cf-ai-msg pre{font:var(--mono);padding:12px;background:var(--bg);border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:235px;overflow:auto}
   & .cf-response pre code{padding:0}
@@ -44,15 +41,10 @@
   & .cf-steps summary{cursor:pointer;overflow-wrap:anywhere}
   & .cf-steps details[open] summary{color:var(--ink)}
   & .cf-steps pre{margin-block:6px}
-  & .cf-ask{padding:13px;border:1px solid var(--line);border-radius:14px;margin-top:12px;font-size:13px}
-  & .cf-ask label{display:block;margin-top:7px}
-  & .cf-ask textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px;display:block;margin-block:6px}
-  & .cf-ask button{border:1px solid var(--line);padding:6px 10px;border-radius:9px;font-weight:550;font-size:12px;margin:3px 4px 0 0}
-  & .cf-ask .cf-chat-buttons{justify-content:flex-end;gap:3px;flex-wrap:wrap}
-  & .cf-ask .cf-chat-buttons button{white-space:nowrap}
-  & .cf-ask .cf-chat-buttons button:last-child{background:var(--cta);color:white}
-  & #cf-auto-commands{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--tint);color:var(--violet);border:1px solid var(--soft);padding:7px 10px 7px 12px;border-radius:12px;font-size:12px;font-weight:560}
-  & #cf-stop-auto{flex:none;padding:4px 10px;font-size:12px;border-radius:8px;border:1px solid var(--line);background:var(--paper)}
+  & .cf-prompt-text{display:block;width:100%;min-height:150px;max-height:380px;field-sizing:content;resize:vertical;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font-family:inherit;font-size:13px;line-height:1.6}
+  & .cf-prompt-text:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 2px var(--soft)}
+  & .cf-prompt-text+.cf-chat-buttons{margin-top:6px}
+  & .cf-prompt-text+.cf-chat-buttons button{font-weight:620;color:var(--violet)}
   & #cf-latest{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);background:var(--paper);border-radius:50%;width:33px;height:33px;box-shadow:0 2px 8px #1b1a4222;border:1px solid var(--line)}
   & #cf-latest svg{transform:rotate(180deg)}
   & #cf-compose{border-radius:20px;padding:13px 11px 10px;box-shadow:0 3px 14px #15123309}

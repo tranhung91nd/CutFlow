@@ -76,14 +76,14 @@ window.createTalkingHead=({el,time,video,openDialog,changed,videoLink,showMessag
   function validationMessage(){
     if(status.hasAttribute('aria-busy')||!segments.length&&el('head-subs').checked){
       status.scrollIntoView({block:'center'})
-      if(status.hasAttribute('aria-busy'))status.textContent='Hãy đợi chép xong lời rồi dựng video.'
+      if(status.hasAttribute('aria-busy'))status.textContent='Hãy đợi chép xong lời rồi tạo câu lệnh.'
       else retry.focus()
       return status.textContent
     }
     if(mode==='paste'&&driveFile(url.value)){
       drive.start()
       el('broll-drive').scrollIntoView({block:'nearest'})
-      return 'Đang tải video minh họa. Khi tải xong, hãy bấm Dựng với AI.'
+      return 'Đang tải video minh họa. Khi tải xong, hãy bấm Tạo câu lệnh.'
     }
     if(mode==='paste'&&!validLink()||mode==='upload'&&!libraryItem&&!files.files.length){
       showMessage('broll-error',mode==='paste'?linkError:'Hãy chọn video minh họa hoặc chọn Bỏ qua.')
@@ -149,6 +149,5 @@ window.createTalkingHead=({el,time,video,openDialog,changed,videoLink,showMessag
     if(mode==='upload')value.files=libraryItem?[await path(libraryItem.key||'@library:'+libraryItem.id)]:await Promise.all(Array.from(files.files,async file=>path(await local.upload(file))))
     return value
   }
-  return {read,speech,validationMessage,broll,auto:()=>mode==='auto',
-    useVideo:link=>{url.value=link;select('paste');if(driveFile(link))drive.start()}}
+  return {read,speech,validationMessage,broll,auto:()=>mode==='auto'}
 }

@@ -1,13 +1,13 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {spawn,execFileSync} from 'node:child_process'
+import {spawn} from 'node:child_process'
 import {once} from 'node:events'
 import fs from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {runInNewContext} from 'node:vm'
 
-test('Web • 32 skill, video demo, dựng nháp và lưu MP4', {timeout:120000},async t=>{
+test('Web • 32 skill, video demo, tải nguồn và chặn dựng video', {timeout:120000},async t=>{
   const dir=fs.mkdtempSync(join(tmpdir(),'cutflow-test-'))
   const origin='http://127.0.0.1:'+(20000+Math.floor(Math.random()*30000))
   const server=spawn(process.execPath,['start.mjs'],{env:{...process.env,CUTFLOW_NO_OPEN:'1',CUTFLOW_PROJECTS:join(dir,'projects'),CUTFLOW_PORT:origin.split(':').at(-1)},stdio:['ignore','pipe','inherit']})
@@ -41,30 +41,9 @@ test('Web • 32 skill, video demo, dựng nháp và lưu MP4', {timeout:120000}
     }
   }
   const source=await post('',fs.readFileSync('web-app-mockup/studio/sample.mp4'),true)
-  const response=await fetch(origin+'/events/'+token,{signal:AbortSignal.timeout(45000)})
-  await post('draft',{manual:true,config:{name:'Test'},source,music:'',options:{start:0,end:1,quality:720}})
-  let buffer='',url
-  for await(const chunk of response.body){
-    buffer+=Buffer.from(chunk).toString()
-    const lines=buffer.split('\n')
-    buffer=lines.pop()
-    for(const line of lines.filter(x=>x.startsWith('data: '))){
-      const {event,value}=JSON.parse(line.slice(6))
-      if(event!=='render')continue
-      assert.notEqual(value.state,'error',value.message)
-      if(value.state==='done')url=value.url
-    }
-    if(url)break
+  assert.ok(fs.statSync(await post('path',{value:source})).size>0)
+  for(const action of ['draft','saveDraft','livePreview','cancel','start','keys','resize','edits','chatReply']){
+    const response=await fetch(origin+'/api',{method:'POST',headers:{origin,'x-cutflow-token':token,'content-type':'application/json'},body:JSON.stringify({action})})
+    assert.equal(response.status,400,action)
   }
-  assert.ok(url)
-  await post('saveDraft',{url})
-  const [movie]=await post('library')
-  assert.ok(movie.bytes>0)
-  const file=await post('path',{value:'@library:'+movie.id})
-  const info=JSON.parse(execFileSync('ffprobe',['-v','error','-show_entries','stream=width,height:format=duration','-of','json',file]))
-  assert.equal(info.streams[0].width,720)
-  assert.equal(info.streams[0].height,1280)
-  assert.ok(Math.abs(Number(info.format.duration)-1)<0.12)
-  const preview=await post('preview',{id:movie.id})
-  assert.ok(preview.poster)
 })

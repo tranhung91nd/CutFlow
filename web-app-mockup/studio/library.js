@@ -114,7 +114,6 @@ window.initLibrary = (root, call, useSource, local) => {
     choose = callback || useSource
     el('use').textContent = callback ? 'Chọn video' : 'Dùng làm nguồn'
     root.querySelector('#cf-video')?.pause()
-    root.querySelector('#cf-ai-video')?.pause()
     if (root.querySelector('#cf-listen .cf-pause:not([hidden])')) root.querySelector('#cf-listen').click()
     back()
     if (!shelf.open) shelf.showModal()

@@ -19,7 +19,6 @@
   & #cf-broll-auto:focus-within{border-color:var(--violet)}
   & #cf-broll-query{width:100%;display:block;outline:none;resize:vertical;font-size:13px}
   & #cf-broll-auto>div{display:flex;align-items:center;gap:12px;margin-top:6px;justify-content:space-between}
-  & #cf-broll-go{min-height:33px;font-size:12px;flex:none;padding-inline:11px}
   & #cf-broll-names{overflow-wrap:anywhere}
   & #cf-broll-error{color:light-dark(#b72c48,#ffb8c7)}
   & #cf-transcript{width:min(620px,94%)}

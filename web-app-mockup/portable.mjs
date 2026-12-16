@@ -4,7 +4,6 @@ import {pathToFileURL} from 'node:url'
 import {randomUUID} from 'node:crypto'
 import {execFile} from 'node:child_process'
 import {promisify} from 'node:util'
-import {manualDraft} from './preview.mjs'
 
 const run=promisify(execFile)
 const clean=s=>String(s||'Video').normalize().replace(/[\x00-\x1f<>:"/\\|?*]/g,'-').slice(0,60).replace(/[. ]+$/,'')||'Video'
@@ -21,9 +20,9 @@ async function probe(file){
   }catch(e){throw Error(e.code==='ENOENT'?missing:'Không đọc được video. Hãy chọn tệp MP4 khác.')}
 }
 
-export function portableBridge(folder,session,media,send){
+export function portableBridge(folder){
   const files=new Map(),ids=new Map()
-  let project,lastEdit
+  let project
   function path(key){
     if(!key)return ''
     if(key==='@sample')return resolve('studio/sample.mp4')
@@ -34,7 +33,7 @@ export function portableBridge(folder,session,media,send){
   function prepare(root,config){
     if(!project){
       project=join(root,clean(config.name)+' - '+randomUUID().slice(0,8))
-      for(const sub of ['renders','drafts'])fs.mkdirSync(join(project,sub),{recursive:true})
+      fs.mkdirSync(join(project,'renders'),{recursive:true})
     }
     if(config.skill){
       const id=config.skill
@@ -66,33 +65,6 @@ export function portableBridge(folder,session,media,send){
     }
     return out.sort((a,b)=>b.modified-a.modified)
   }
-  async function render(data,controller){
-    const file=path(data.source),song=path(data.music)
-    const {start=0,end=0,fit,wide,quality,sourceVolume=1,musicVolume=0.2}=data.options
-    if(![start,end,sourceVolume,musicVolume].every(Number.isFinite)||start<0||end<0||
-       [sourceVolume,musicVolume].some(v=>v<0||v>1))throw Error('Kiểm tra thời gian và âm lượng.')
-    const info=await probe(file)
-    const duration=Math.min(end||Infinity,Number(info.format.duration))-start
-    if(!(duration>0))throw Error('Kiểm tra lại thời gian cắt.')
-    const short=quality===1080?1080:720,long=short*16/9
-    const size=wide?long+':'+short:short+':'+long
-    const vf='scale='+size+':force_original_aspect_ratio='+(fit?'decrease':'increase')+':force_divisible_by=2,'+(fit?'pad='+size+':(ow-iw)/2:(oh-ih)/2':'crop='+size)+',setsar=1'
-    const args=['-nostdin','-n',...safeInput,'-ss',String(start),'-i',file]
-    const audio=info.streams.some(s=>s.codec_type==='audio')
-    if(song)args.push('-stream_loop','-1','-protocol_whitelist','file','-i',song)
-    args.push('-map','0:v:0','-vf',vf,'-t',String(duration),'-c:v','libx264','-pix_fmt','yuv420p','-preset','fast')
-    if(song&&audio)args.push('-filter_complex','[0:a:0]volume='+sourceVolume+'[a];[1:a:0]volume='+musicVolume+'[b];[a][b]amix=inputs=2:normalize=0[m]','-map','[m]')
-    else if(song||audio)args.push('-map',song?'1:a:0':'0:a:0','-af','volume='+(song?musicVolume:sourceVolume))
-    const output=join(project,'drafts','Bản nháp '+randomUUID()+'.mp4')
-    const job=run('ffmpeg',[...args,'-c:a','aac','-movflags','+faststart','-progress','pipe:1',output],{signal:controller.signal,maxBuffer:16*1024*1024})
-    job.child.stdout.on('data',chunk=>{
-      const time=/out_time_us=(\d+)/.exec(chunk)
-      if(time)send({event:'render',value:{state:'running',progress:Math.min(1,time[1]/1e6/duration),message:'Đang dựng'}})
-    })
-    await job
-    session.draft=manualDraft(output,session.token,media)
-    send({event:'render',value:{state:'done',url:session.draft.url}})
-  }
   return async data=>{
     const root=project?dirname(project):data.projectsRoot
     const sources=join(dirname(root),'CutFlow Sources')
@@ -100,16 +72,6 @@ export function portableBridge(folder,session,media,send){
       case 'register': files.set(data.key,join(folder,data.key));return true
       case 'path': return /^https?:\/\//.test(data.value)?data.value:path(data.value)
       case 'sync': return prepare(root,data.config)
-      case 'edits': {
-        if(!project)return false
-        const file=join(project,'chinh-sua.json')
-        if(!fs.existsSync(file))return false
-        const text=fs.readFileSync(file,'utf8')
-        if(text===lastEdit)return false
-        const edits=JSON.parse(text)
-        lastEdit=text
-        return edits
-      }
       case 'sources':return list(sources,true)
       case 'library':return list(root,false)
       case 'importSource':{
@@ -124,15 +86,6 @@ export function portableBridge(folder,session,media,send){
         const {stdout}=await run('ffmpeg',[...safeInput,'-i',file,'-frames:v','1','-vf','scale=320:-2','-f','image2pipe','-c:v','png','-'],{encoding:'buffer'})
         return {duration:Number(info.format.duration),poster:'data:image/png;base64,'+stdout.toString('base64')}
       }
-      case 'draft':{
-        if(session.abortRender)throw Error('Đang dựng bản nháp.')
-        if(!project)prepare(root,data.config)
-        const controller=new AbortController()
-        session.abortRender=()=>controller.abort()
-        render(data,controller).catch(e=>send({event:'render',value:{state:controller.signal.aborted?'cancelled':'error',message:controller.signal.aborted?'Đã hủy':e.code==='ENOENT'?missing:e.message}})).finally(()=>{session.abortRender=null})
-        return true
-      }
-      case 'cancel':session.abortRender?.();return true
       case 'project':case 'reveal':case 'playNative':{
         const target=data.action==='project'?project:data.action==='reveal'?dirname(path(data.id)):path(data.id)
         if(!target)throw Error('Chưa có dự án.')

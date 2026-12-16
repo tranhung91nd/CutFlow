@@ -133,6 +133,8 @@
   & #cf-writer .cf-ad-tools{margin-top:11px}
   & #cf-writer .cf-draft-heading label{margin-top:0}
   & #cf-writer textarea{line-height:1.4;padding-block:7px}
+  & #cf-writer.cf-writing{width:min(900px,96%)}
+  & #cf-writer.cf-writing #cf-draft{min-height:240px;font-size:14.5px;line-height:1.6;transition:height .15s}
   & #cf-shelf #shelf-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
   & #cf-shelf .shelf-card span{aspect-ratio:9/14}
   & #cf-shelf .shelf-card b{font-size:12px}

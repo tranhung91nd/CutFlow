@@ -22,6 +22,13 @@ function createCutEditor(root,local){
   const noSourcePreview=()=>!file&&skills[current].reference
   const locked=()=>current===4 || talking
   const writer=el('writer'),draft=el('draft'),write=el('write')
+  function growDraft(){
+    draft.style.height='auto'
+    draft.style.height=Math.min(draft.scrollHeight+2,Math.round(innerHeight*.6))+'px'
+  }
+  draft.addEventListener('focus',()=>{writer.classList.add('cf-writing');growDraft();requestAnimationFrame(()=>draft.scrollIntoView({block:'nearest'}))})
+  draft.addEventListener('input',()=>{if(writer.classList.contains('cf-writing'))growDraft()})
+  writer.addEventListener('close',()=>{writer.classList.remove('cf-writing');draft.style.height=''})
   const cli=local?.writeAd || window.webkit?.messageHandlers?.writeAd
   const viaChat=!cli && !!window.openai?.sendFollowUpMessage
   let chat

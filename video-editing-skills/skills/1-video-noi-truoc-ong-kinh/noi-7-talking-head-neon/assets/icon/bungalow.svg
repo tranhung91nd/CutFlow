@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Bungalow">
+ <defs>
+ <linearGradient id="base" x2="0.28" y2="1"><stop stop-color="#13506a"/><stop offset=".43" stop-color="#0a3048"/><stop offset="1" stop-color="#05162d"/></linearGradient>
+ <linearGradient id="rim" x2=".29" y2="1"><stop stop-color="#d8ffff"/><stop offset=".37" stop-color="#61f6ff"/><stop offset="1" stop-color="#0ebacb"/></linearGradient>
+ </defs>
+ <rect x="3" y="3" width="114" height="114" rx="34" fill="url(#base)" stroke="url(#rim)" stroke-width="4"/>
+ <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M33 57V86H87V57" stroke="#6af3f8" fill="#11465b"/>
+    <path d="M20 58Q39 45 53 29Q60 22 67 29Q81 45 100 58Z" stroke="#edffff" fill="#127586"/>
+    <path d="M45 58 60 42 75 58" stroke="#edffff" stroke-width="4"/>
+    <path d="M54 84V69H66V84" stroke="#ffd17a" fill="#ffd17a" stroke-width="4"/>
+    <path d="M24 86H96M38 87V94M82 87V94" stroke="#6af3f8"/></g>
+ </svg>

@@ -1,0 +1,127 @@
+{
+ "_doc": "Mẫu Kiệu Tử Sơn 4N4Đ. Thời gian = giây hoặc 'sNN:k' (từ thứ k của câu sNN, xem show_words.py), có thể cộng/trừ: 's05:0-0.1'.",
+ "end": "s09:end+4.3",
+ "end_card": "s09:end+0.05",
+ "hook": {
+  "end": "s02:0-0.05",
+  "kicker": "TOUR KIỆU TỬ SƠN",
+  "big": "CẦM <y>6.990K</y>",
+  "big_at": 0.1,
+  "pills": [
+   {"text": "Săn tuyết Vân Nam · 4N4Đ", "at": "s01:4"},
+   {"text": "Bao luôn visa!", "at": "s01:14"}
+  ]
+ },
+ "title": {
+  "end": "s03:0-0.1",
+  "name": {"text": "KIỆU TỬ SƠN", "at": "s02:0"},
+  "line2": {"text": "CAO HƠN 4.000 MÉT", "at": "s02:4"},
+  "line3": {"text": "Đệ nhất sơn của Vân Nam", "at": "s02:9"},
+  "route": {"stops": ["HÀ NỘI", "HÀ KHẨU", "CÔN MINH", "KIỆU TỬ"], "at": "s02:13"}
+ },
+ "days": 4,
+ "days_label": "4 NGÀY 4 ĐÊM",
+ "map": {
+  "bbox": [101.9, 106.6, 20.6, 26.5],
+  "home": 0,
+  "stops": [
+   {"name": "Hà Nội", "lon": 105.85, "lat": 21.03},
+   {"name": "Hà Khẩu", "lon": 103.95, "lat": 22.5},
+   {"name": "Côn Minh", "lon": 102.71, "lat": 25.04, "side": "l"},
+   {"name": "Kiệu Tử Sơn", "lon": 102.85, "lat": 26.08}
+  ],
+  "segs": [{"from": 0, "to": 1, "leg": 0}, {"from": 1, "to": 2, "leg": 0}, {"from": 2, "to": 3, "leg": 1}],
+  "border": {"points": [[102.2, 22.2], [104.4, 22.75], [106.4, 22.6]], "labels": [["VIỆT NAM", 21.6], ["TRUNG QUỐC", 23.4]]}
+ },
+ "legs": [
+  {"start": "s03:0-0.1", "day": "NGÀY 1", "place": "CÔN MINH", "last_day": 1, "stop": 2, "transport": ["train", "Tàu cao tốc qua Hà Khẩu"],
+   "bullets": [{"text": "Cửa khẩu Hà Khẩu", "at": "s03:6"}, {"text": "Tàu cao tốc", "at": "s03:12"}, {"text": "Thành phố mùa xuân", "at": "s03:22"}]},
+  {"start": "s04:0-0.1", "day": "NGÀY 2", "place": "KIỆU TỬ SƠN", "last_day": 2, "stop": 3, "transport": ["car", "Lên núi tuyết"],
+   "bullets": [{"text": "Cáp treo 4 lượt", "at": "s04:7"}, {"text": "Biển mây · Thác băng", "at": "s04:13"}, {"text": "Hồ Thiên Trì", "at": "s04:19"}, {"text": "Lửa trại · KS 4★", "at": "s05:4"}]},
+  {"start": "s06:0-0.1", "day": "NGÀY 3", "place": "CÔN MINH", "last_day": 3, "stop": 2, "transport": ["car", "Về Côn Minh"],
+   "bullets": [{"text": "Hải âu hồ Điền Trì", "at": "s06:3"}, {"text": "Hán phục · Yến tiệc", "at": "s06:10"}, {"text": "Chợ đêm Côn Minh", "at": "s06:18"}]},
+  {"start": "s07:0-0.1", "day": "NGÀY 4", "place": "HÀ NỘI", "last_day": 4, "stop": 0, "transport": ["train", "Tàu cao tốc về Hà Khẩu"],
+   "bullets": [{"text": "Bún qua cầu", "at": "s07:2"}, {"text": "Tối về tới Hà Nội", "at": "s07:14"}]}
+ ],
+ "includes": {
+  "start": "s08:0-0.1", "end": "s09:0-0.1", "head": "TOUR ĐÃ GỒM",
+  "items": [
+   {"text": "Lẩu nấm đặc sản Vân Nam", "at": "s08:3"},
+   {"text": "Visa đoàn Trung Quốc", "at": "s08:9"},
+   {"text": "Tàu cao tốc khứ hồi", "at": "s08:13"},
+   {"text": "Combo cáp treo 4 lượt", "at": "s08:18"},
+   {"text": "KS 4★ chân núi tuyết", "at": "s08:23"},
+   {"text": "Yến tiệc cung đình", "at": "s08:30"}
+  ]
+ },
+ "keywords": ["Hà Khẩu", "Côn Minh", "Kiệu Tử", "Thiên Trì", "Điền Trì", "Hà Nội", "tàu cao tốc", "cáp treo", "hải âu", "Hán phục",
+  "yến tiệc cung đình", "bún qua cầu", "4 sao", "lửa trại", "biển mây", "Thác băng", "Tết", "VNExpress Tour"],
+ "captions": [
+  {"text": "Tối khởi hành từ Hà Nội", "at": "s03:0"},
+  {"text": "Sáng qua cửa khẩu Hà Khẩu", "at": "s03:6"},
+  {"text": "Lên tàu cao tốc", "at": "s03:12"},
+  {"text": "Chiều tối đã tới Côn Minh", "at": "s03:16"},
+  {"text": "Thành phố mùa xuân", "at": "s03:22"},
+  {"text": "Ngày thứ hai, lên núi Kiệu Tử", "at": "s04:0"},
+  {"text": "Tặng combo cáp treo 4 lượt", "at": "s04:7"},
+  {"text": "Ngắm biển mây", "at": "s04:13"},
+  {"text": "Thác băng và hồ Thiên Trì phủ tuyết", "at": "s04:16"},
+  {"text": "Ăn trưa trên núi", "at": "s05:0"},
+  {"text": "Đốt lửa trại", "at": "s05:4"},
+  {"text": "Tối ngủ khách sạn 4 sao chân núi tuyết", "at": "s05:7"},
+  {"text": "Ngày thứ ba", "at": "s06:0"},
+  {"text": "Ngắm hải âu trên hồ Điền Trì", "at": "s06:3"},
+  {"text": "Mặc Hán phục dự yến tiệc cung đình", "at": "s06:10"},
+  {"text": "Tối dạo chợ đêm Côn Minh", "at": "s06:18"},
+  {"text": "Ngày cuối", "at": "s07:0"},
+  {"text": "Thưởng thức bún qua cầu", "at": "s07:2"},
+  {"text": "Rồi tàu cao tốc về Hà Khẩu", "at": "s07:7"},
+  {"text": "Tối đã về tới Hà Nội", "at": "s07:14", "until": "s07:end+0.1"},
+  {"text": "Lịch tháng 12 và Tết đã mở", "at": "s09:0"},
+  {"text": "Nhắn ngay VNExpress Tour để giữ chỗ!", "at": "s09:7", "until": "s09:end+0.05"}
+ ],
+ "endcard": {
+  "title": "Săn tuyết Kiệu Tử Sơn 4N4Đ",
+  "price": "Chỉ từ 6.990K",
+  "pills": ["Khởi hành 9 · 16 · 23/12 · Tết"],
+  "cta": "Nhắn tin giữ chỗ ngay"
+ },
+ "audio": {"music_gain": 0.11, "music_gain_end": 0.28},
+ "shots": [
+  {"at": 0, "clip": "jiaozi-7556269797999250695", "from": 5.0, "note": "Cầm 6 củ 990"},
+  {"at": "s01:4-0.05", "clip": "jiaozi-7593976183012773128", "from": 9.5, "note": "vi vu săn tuyết Vân Nam 4N4Đ"},
+  {"at": "s01:14-0.15", "clip": "border-7493540586008366354", "from": 11.0, "note": "bao luôn visa"},
+  {"at": "s02:0-0.1", "clip": "jiaozi-7682075780997811474", "from": 5.2, "note": "Núi tuyết Kiệu Tử cao hơn 4000 mét"},
+  {"at": "s02:9-0.1", "clip": "jiaozi-7460438575558003988", "from": 27.0, "note": "đệ nhất sơn của Vân Nam"},
+  {"at": "s03:0-0.1", "clip": "hanoi-7707640522189442322", "from": 11.7, "note": "Tối khởi hành từ Hà Nội"},
+  {"at": "s03:6-0.1", "clip": "border-7513145149493398792", "from": 5.2, "note": "sáng qua cửa khẩu Hà Khẩu"},
+  {"at": "s03:12-0.1", "clip": "train-7708699404697357598", "from": 1.0, "note": "lên tàu cao tốc"},
+  {"at": "s03:16-0.1", "clip": "night-7668249904283700488", "from": 10.2, "note": "chiều tối đã tới Côn Minh"},
+  {"at": "s03:22-0.1", "clip": "kunming-7516569955253357832", "from": 7.2, "note": "thành phố mùa xuân"},
+  {"at": "s04:0-0.1", "clip": "jiaozi-7564766466600488210", "from": 3.0, "note": "Ngày thứ hai, lên núi Kiệu Tử"},
+  {"at": "s04:7-0.1", "clip": "jiaozi-7585863953339796744", "from": 26.0, "note": "tặng combo cáp treo 4 lượt"},
+  {"at": "s04:13-0.1", "clip": "jiaozi-7682075780997811474", "from": 30.5, "note": "ngắm biển mây"},
+  {"at": "s04:16-0.1", "clip": "jiaozi-7585863953339796744", "from": 34.2, "note": "thác băng"},
+  {"at": "s04:18", "clip": "jiaozi-7460438575558003988", "from": 40.0, "note": "và hồ Thiên Trì phủ tuyết"},
+  {"at": "s05:0-0.1", "clip": "hotpot-7673571998701833486", "from": 14.0, "note": "Ăn trưa trên núi"},
+  {"at": "s05:4-0.1", "clip": "fire-7170457476096068906", "from": 5.0, "note": "đốt lửa trại"},
+  {"at": "s05:7-0.1", "clip": "jiaozi-7682075780997811474", "from": 10.4, "note": "tối ngủ khách sạn 4 sao chân núi tuyết"},
+  {"at": "s06:0-0.1", "clip": "seagull-7704276459505945870", "from": 2.0, "note": "Ngày thứ ba, ngắm hải âu"},
+  {"at": "s06:6-0.1", "clip": "seagull-7560915351949626642", "from": 6.0, "note": "trên hồ Điền Trì"},
+  {"at": "s06:10-0.1", "clip": "hanfu-7659818375249497352", "from": 9.6, "note": "mặc Hán phục"},
+  {"at": "s06:13-0.1", "clip": "banquet-7578163014591892743", "from": 14.6, "note": "dự yến tiệc cung đình"},
+  {"at": "s06:18-0.1", "clip": "night-7574259367961283854", "from": 5.5, "note": "tối dạo chợ đêm Côn Minh"},
+  {"at": "s07:0-0.1", "clip": "kunming-7516569955253357832", "from": 11.5, "note": "Ngày cuối, thưởng thức bún qua cầu"},
+  {"at": "s07:7-0.1", "clip": "train-7592129946957401364", "from": 7.0, "note": "rồi tàu cao tốc về Hà Khẩu"},
+  {"at": "s07:14-0.1", "clip": "hanoi-7709226157614386464", "from": 11.6, "note": "tối đã về tới Hà Nội"},
+  {"at": "s08:0-0.1", "clip": "hotpot-7660055874261765397", "from": 9.2, "note": "Tour đã gồm: lẩu nấm đặc sản Vân Nam"},
+  {"at": "s08:9-0.1", "clip": "border-7663295235673394439", "from": 15.6, "note": "visa đoàn Trung Quốc"},
+  {"at": "s08:13-0.1", "clip": "train-7708699404697357598", "from": 4.5, "note": "tàu cao tốc khứ hồi"},
+  {"at": "s08:18-0.1", "clip": "jiaozi-7585863953339796744", "from": 27.6, "note": "combo cáp treo 4 lượt"},
+  {"at": "s08:23-0.1", "clip": "jiaozi-7682075780997811474", "from": 12.5, "note": "khách sạn 4 sao chân núi tuyết"},
+  {"at": "s08:30-0.1", "clip": "banquet-7578163014591892743", "from": 5.5, "note": "yến tiệc cung đình"},
+  {"at": "s09:0-0.1", "clip": "jiaozi-7682075780997811474", "from": 35.0, "note": "Lịch tháng 12 và Tết đã mở"},
+  {"at": "s09:7-0.1", "clip": "jiaozi-7556269797999250695", "from": 12.0, "note": "nhắn ngay VNExpress Tour"},
+  {"at": "s09:end+0.05", "clip": "jiaozi-7682075780997811474", "from": 0.2, "note": "màn kết"}
+ ]
+}

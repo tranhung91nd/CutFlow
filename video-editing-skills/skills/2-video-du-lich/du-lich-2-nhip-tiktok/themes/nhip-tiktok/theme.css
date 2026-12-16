@@ -1,0 +1,51 @@
+/* Nhịp TikTok: chữ đậm nghiêng in hoa, xanh chuối + hồng, phụ đề karaoke sáng từng từ */
+@font-face { font-family: Mont; src: url("assets/fonts/Montserrat-Variable.ttf") format("truetype"); font-weight: 100 900; }
+:root { --lime: #c6ff3d; --pink: #ff3d7f; }
+#root { font-family: Mont, sans-serif; }
+.y { color: var(--lime); }
+.hard { text-shadow: 5px 5px 0 #000; }
+
+.h-kicker { font-weight: 800; font-style: italic; font-size: 46px; letter-spacing: 2px; text-transform: uppercase; color: var(--lime); text-shadow: 4px 4px 0 #000; }
+.h-big { font-weight: 900; font-style: italic; font-size: 104px; text-transform: uppercase; text-shadow: 6px 6px 0 var(--pink); }
+.h-sub { background: #000; color: #fff; border-radius: 0; font-weight: 800; font-style: italic; text-transform: uppercase; transform: skewX(-8deg); }
+.h-sub.alt { background: var(--lime); color: #000; }
+.t-num { font-style: italic; color: var(--lime); text-transform: uppercase; text-shadow: 6px 6px 0 #000; }
+.t-in { font-style: italic; text-transform: uppercase; text-shadow: 5px 5px 0 var(--pink); }
+.t-sub { font-weight: 700; }
+.t-route { background: #000; border: 3px solid var(--lime); border-radius: 0; font-weight: 800; transform: skewX(-8deg); }
+
+.prog-lab { font-weight: 900; font-style: italic; font-size: 26px; letter-spacing: 2px; }
+.cell { height: 14px; border-radius: 0; transform: skewX(-20deg); background: rgba(0,0,0,.45); }
+.fill { background: var(--lime); }
+
+.d-trans { background: #000; border-radius: 0; font-weight: 800; font-size: 28px; text-transform: uppercase; transform: skewX(-8deg); }
+.ico { stroke: var(--lime); }
+.d-pill { background: var(--lime); color: #000; border-radius: 0; font-weight: 900; font-style: italic; font-size: 42px; transform: skewX(-8deg); box-shadow: 6px 6px 0 #000; }
+.d-place { margin-top: 16px; font-weight: 900; font-style: italic; font-size: 76px; white-space: nowrap; text-transform: uppercase; text-shadow: 6px 6px 0 var(--pink); }
+.d-act { font-weight: 800; font-size: 36px; text-shadow: 3px 3px 0 #000; }
+.bul { width: 16px; height: 16px; border-radius: 0; background: var(--pink); box-shadow: 3px 3px 0 #000; transform: rotate(45deg); }
+
+.panel { fill: rgba(0,0,0,.78); stroke: var(--lime); stroke-width: 3; }
+.route { stroke: var(--lime); stroke-width: 5; }
+.dot-on { fill: var(--pink); }
+.lab, .lab-sea { font-weight: 800; }
+
+.incl { background: rgba(0,0,0,.88); border: 4px solid var(--lime); border-radius: 0; box-shadow: 10px 10px 0 var(--pink); }
+.i-head { font-style: italic; text-transform: uppercase; color: var(--lime); }
+.i-row { font-weight: 800; }
+.tick { background: var(--lime); border-radius: 0; transform: rotate(-6deg); }
+.tick svg { stroke: #000; }
+
+/* karaoke captions */
+.cap { font-weight: 900; font-size: 56px; text-transform: uppercase; line-height: 1.35; }
+.kw { display: inline-block; padding: 0 6px; border-radius: 6px; opacity: .55; }
+.kw.on { opacity: 1; background: var(--lime); color: #000; text-shadow: none; transform: scale(1.08) rotate(-2deg); }
+.kw.done { opacity: 1; }
+
+.end-shade { background: rgba(0,0,0,.86); }
+.end-title { font-style: italic; text-transform: uppercase; }
+.end-web { font-style: italic; color: var(--lime); text-shadow: 6px 6px 0 var(--pink); }
+.end-wa { background: var(--lime); color: #000; border: none; border-radius: 0; transform: skewX(-8deg); box-shadow: 8px 8px 0 var(--pink); font-weight: 900; }
+.end-wa .y { color: #000; }
+.end-link { font-weight: 900; font-style: italic; text-transform: uppercase; }
+.arrow { color: var(--lime); }

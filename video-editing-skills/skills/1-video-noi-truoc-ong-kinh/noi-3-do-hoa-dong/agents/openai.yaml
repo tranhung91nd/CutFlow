@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mẫu 3 · Đồ Hoạ Động (nói trước ống kính)"
+  short_description: "dựng video người nói dọc 9:16, ở ý quan trọng chuyển sang đồ hoạ chuyển động nền navy chữ vàng viết bằng code (vật này biến thành vật kia đúng từ đang nói), phụ đề đổi màu theo từ"
+  default_prompt: "Dùng $noi-3-do-hoa-dong dựng video nói trước máy quay của tôi."

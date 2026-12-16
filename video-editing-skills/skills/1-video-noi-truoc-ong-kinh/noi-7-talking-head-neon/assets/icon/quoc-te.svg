@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Quốc tế">
+ <defs>
+ <linearGradient id="base" x2="0.28" y2="1"><stop stop-color="#13506a"/><stop offset=".43" stop-color="#0a3048"/><stop offset="1" stop-color="#05162d"/></linearGradient>
+ <linearGradient id="rim" x2=".29" y2="1"><stop stop-color="#d8ffff"/><stop offset=".37" stop-color="#61f6ff"/><stop offset="1" stop-color="#0ebacb"/></linearGradient>
+ </defs>
+ <rect x="3" y="3" width="114" height="114" rx="34" fill="url(#base)" stroke="url(#rim)" stroke-width="4"/>
+ <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="57" cy="61" r="32" fill="#0c455f" stroke="#6af3f8"/>
+    <path d="M57 29C40 43 40 79 57 93M57 29C74 43 74 79 57 93M26 60H87" stroke="#edffff" stroke-width="5"/>
+    <path d="M86 21Q88 34 100 36Q88 38 86 51Q84 38 72 36Q84 34 86 21Z" fill="#ffd17a" stroke="#092f45" stroke-width="8" paint-order="stroke"/></g>
+ </svg>

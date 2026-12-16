@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+.env*
+.cutflow-storage
+CutFlow Projects/
+CutFlow Sources/
+*.log
+*.zip

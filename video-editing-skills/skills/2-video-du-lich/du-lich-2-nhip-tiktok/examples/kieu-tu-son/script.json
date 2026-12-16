@@ -1,0 +1,50 @@
+{
+ "voice": "Đoan Trang",
+ "sentences": [
+  {
+   "id": "s01",
+   "tts": "Cầm sáu củ chín trăm chín mươi, vi vu săn tuyết Vân Nam bốn ngày bốn đêm, bao luôn visa!",
+   "pause": 0.3
+  },
+  {
+   "id": "s02",
+   "tts": "Núi tuyết Kiệu Tử cao hơn bốn nghìn mét, được mệnh danh là đệ nhất sơn của Vân Nam.",
+   "pause": 0.3
+  },
+  {
+   "id": "s03",
+   "tts": "Tối khởi hành từ Hà Nội. Sáng qua cửa khẩu Hà Khẩu, lên tàu cao tốc, chiều tối đã tới Côn Minh, thành phố mùa xuân.",
+   "pause": 0.3
+  },
+  {
+   "id": "s04",
+   "tts": "Ngày thứ hai, lên núi Kiệu Tử. Tặng combo cáp treo bốn lượt, ngắm biển mây, thác băng và hồ Thiên Trì phủ tuyết.",
+   "pause": 0.3
+  },
+  {
+   "id": "s05",
+   "tts": "Ăn trưa trên núi, đốt lửa trại, tối ngủ khách sạn bốn sao ngay chân núi tuyết.",
+   "pause": 0.3
+  },
+  {
+   "id": "s06",
+   "tts": "Ngày thứ ba, ngắm hải âu trên hồ Điền Trì, mặc Hán phục dự yến tiệc cung đình, tối dạo chợ đêm Côn Minh.",
+   "pause": 0.3
+  },
+  {
+   "id": "s07",
+   "tts": "Ngày cuối, thưởng thức bún qua cầu, rồi tàu cao tốc về Hà Khẩu, tối đã về tới Hà Nội.",
+   "pause": 0.3
+  },
+  {
+   "id": "s08",
+   "tts": "Tour đã gồm: lẩu nấm đặc sản Vân Nam, visa đoàn Trung Quốc, tàu cao tốc khứ hồi, combo cáp treo bốn lượt, khách sạn bốn sao chân núi tuyết, yến tiệc cung đình.",
+   "pause": 0.3
+  },
+  {
+   "id": "s09",
+   "tts": "Lịch tháng mười hai và Tết đã mở, nhắn ngay VNExpress Tour để giữ chỗ!",
+   "pause": 0.3
+  }
+ ]
+}

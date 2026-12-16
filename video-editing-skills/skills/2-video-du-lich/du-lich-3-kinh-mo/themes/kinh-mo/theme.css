@@ -1,0 +1,48 @@
+/* Kính mờ hiện đại: khối kính mờ bo tròn, chữ Be Vietnam Pro, điểm nhấn xanh bạc hà */
+@font-face { font-family: BVP; src: url("assets/fonts/BeVietnamPro-Medium.ttf") format("truetype"); font-weight: 500; }
+@font-face { font-family: BVP; src: url("assets/fonts/BeVietnamPro-Bold.ttf") format("truetype"); font-weight: 700; }
+@font-face { font-family: BVP; src: url("assets/fonts/BeVietnamPro-ExtraBold.ttf") format("truetype"); font-weight: 800 900; }
+:root { --mint: #7cf5d3; --deep: #0b2a3a; --glass: rgba(18,28,38,.3); --edge: 1.5px solid rgba(255,255,255,.38); }
+#root { font-family: BVP, sans-serif; }
+.y { color: var(--mint); }
+.top-shade { height: 700px; background: linear-gradient(180deg, rgba(0,0,0,.4), rgba(0,0,0,0)); }
+.glass, .dcard, .incl, .h-sub, .t-route, .prog, .cap, .end-wa, .d-trans { background: var(--glass); border: var(--edge); backdrop-filter: blur(24px) saturate(150%); -webkit-backdrop-filter: blur(24px) saturate(150%); }
+
+.h-kicker { font-weight: 700; letter-spacing: 6px; font-size: 38px; }
+.h-big { font-weight: 800; }
+.h-sub { border-radius: 999px; }
+.h-sub.alt { background: var(--mint); color: var(--deep); border: none; }
+.t-num { font-weight: 800; color: var(--mint); }
+.t-in { font-weight: 800; }
+.t-route { border-radius: 999px; }
+
+.prog { padding: 16px 26px; border-radius: 999px; }
+.prog-lab { font-size: 22px; }
+.cell { height: 10px; border-radius: 5px; background: rgba(255,255,255,.28); }
+.fill { background: var(--mint); }
+
+.dcard { width: 600px; padding: 30px 34px 34px; border-radius: 36px; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+.d-trans { border-radius: 999px; font-size: 26px; }
+.ico { stroke: var(--mint); }
+.d-pill { background: var(--mint); color: var(--deep); border-radius: 999px; padding: 8px 24px; font-weight: 800; font-size: 34px; box-shadow: none; }
+.d-place { font-weight: 800; font-size: 74px; }
+.d-act { font-size: 34px; }
+.bul { background: var(--mint); box-shadow: 0 0 10px rgba(124,245,211,.8); }
+
+.map-svg { border-radius: 24px; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+.panel { fill: rgba(255,255,255,.14); stroke: rgba(255,255,255,.45); }
+.route { stroke: var(--mint); }
+.dot-on { fill: var(--mint); }
+
+.incl { border-radius: 36px; }
+.i-head { color: var(--mint); font-weight: 800; }
+.tick { background: var(--mint); }
+.tick svg { stroke: var(--deep); }
+
+.cap { left: 0; right: 0; margin: 0 auto; width: max-content; max-width: 940px; padding: 14px 32px 18px; border-radius: 30px; font-size: 46px; }
+
+.end-shade { background: rgba(8,24,34,.35); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
+.end-title { font-weight: 800; }
+.end-web { font-weight: 800; color: var(--mint); }
+.end-wa { border-radius: 999px; box-shadow: none; }
+.arrow { color: var(--mint); }

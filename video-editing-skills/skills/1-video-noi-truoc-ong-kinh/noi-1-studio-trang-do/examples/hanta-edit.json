@@ -1,0 +1,695 @@
+{
+  "source": "media/speaker.mp4",
+  "cuts": [
+    [
+      0.45,
+      14.99
+    ],
+    [
+      15.21,
+      50.66
+    ],
+    [
+      51.16,
+      65.4
+    ],
+    [
+      65.58,
+      77.2
+    ],
+    [
+      77.4,
+      97.55
+    ]
+  ],
+  "modes": [
+    [
+      0.45,
+      "studio"
+    ],
+    [
+      8.77,
+      "full"
+    ],
+    [
+      15.21,
+      "studio"
+    ],
+    [
+      21.8,
+      "full"
+    ],
+    [
+      29.27,
+      "studio"
+    ],
+    [
+      39.85,
+      "bg"
+    ],
+    [
+      45.05,
+      "studio"
+    ],
+    [
+      51.16,
+      "full"
+    ],
+    [
+      56.37,
+      "studio"
+    ],
+    [
+      65.58,
+      "full"
+    ],
+    [
+      77.4,
+      "studio"
+    ],
+    [
+      80.9,
+      "full"
+    ],
+    [
+      84.85,
+      "studio"
+    ]
+  ],
+  "zooms": [
+    [
+      8.77,
+      1.0
+    ],
+    [
+      11.3,
+      1.12
+    ],
+    [
+      13.4,
+      1.22
+    ],
+    [
+      21.8,
+      1.0
+    ],
+    [
+      24.52,
+      1.06
+    ],
+    [
+      51.16,
+      1.06
+    ],
+    [
+      53.98,
+      1.18
+    ],
+    [
+      65.58,
+      1.0
+    ],
+    [
+      71.96,
+      1.14
+    ],
+    [
+      74.2,
+      1.04
+    ],
+    [
+      80.9,
+      1.1
+    ],
+    [
+      82.34,
+      1.2
+    ]
+  ],
+  "headlines": [
+    {
+      "t": 0.45,
+      "bt": 1.48,
+      "end": 6.45,
+      "lead": "nếu có thêm",
+      "big": [
+        "MỘT NHÂN SỰ"
+      ]
+    },
+    {
+      "t": 6.95,
+      "bt": 7.9,
+      "end": 8.77,
+      "lead": "anh chị sẽ giao",
+      "big": [
+        "VIỆC GÌ",
+        "ĐẦU TIÊN?"
+      ]
+    },
+    {
+      "t": 8.96,
+      "bt": 9.32,
+      "end": 11.25,
+      "lead": "tại",
+      "big": [
+        "VNEXPRESS TOUR"
+      ]
+    },
+    {
+      "t": 11.3,
+      "bt": 12.36,
+      "end": 13.38,
+      "lead": "nhân viên dùng AI",
+      "big": [
+        "NHANH HƠN"
+      ]
+    },
+    {
+      "t": 13.4,
+      "bt": 14.2,
+      "end": 15.72,
+      "lead": "nhưng sếp chưa chắc đã",
+      "big": [
+        "BỚT BẬN HƠN"
+      ]
+    },
+    {
+      "t": 15.74,
+      "bt": 16.3,
+      "end": 20.25,
+      "lead": "bởi vì những",
+      "big": [
+        "CÔNG VIỆC"
+      ]
+    },
+    {
+      "t": 20.3,
+      "bt": 20.66,
+      "end": 21.8,
+      "lead": "vẫn chiếm",
+      "big": [
+        "QUÁ NHIỀU",
+        "THỜI GIAN"
+      ]
+    },
+    {
+      "t": 22.68,
+      "bt": 24.52,
+      "end": 26.2,
+      "lead": "chúng tôi xây dựng",
+      "big": [
+        "ĐỘI NGŨ",
+        "AI AGENT"
+      ]
+    },
+    {
+      "t": 26.26,
+      "bt": 28.72,
+      "end": 29.2,
+      "lead": "từ chính tài liệu của",
+      "big": [
+        "DOANH NGHIỆP"
+      ]
+    },
+    {
+      "t": 29.26,
+      "bt": 29.8,
+      "end": 32.4,
+      "lead": "và tại",
+      "big": [
+        "HANTA AI",
+        "BASECAMP 2026"
+      ]
+    },
+    {
+      "t": 32.48,
+      "bt": 33.2,
+      "end": 36.3,
+      "lead": "những bài toán",
+      "big": [
+        "THỰC CHIẾN"
+      ]
+    },
+    {
+      "t": 36.34,
+      "bt": 36.86,
+      "end": 39.85,
+      "lead": "chia sẻ cách",
+      "big": [
+        "TRIỂN KHAI"
+      ]
+    },
+    {
+      "t": 40.52,
+      "bt": null,
+      "end": 45.05,
+      "lead": "và đồng hành cùng anh chị",
+      "big": []
+    },
+    {
+      "t": 45.1,
+      "bt": 45.14,
+      "end": 50.66,
+      "lead": "cùng",
+      "big": [
+        "4 CHUYÊN GIA"
+      ]
+    },
+    {
+      "t": 51.4,
+      "bt": 52.74,
+      "end": 53.9,
+      "lead": "anh chị mang đến",
+      "big": [
+        "MỘT ĐẦU VIỆC"
+      ]
+    },
+    {
+      "t": 53.98,
+      "bt": 55.52,
+      "end": 56.36,
+      "lead": "tốn rất nhiều thời gian",
+      "big": [
+        "MỖI NGÀY"
+      ]
+    },
+    {
+      "t": 56.4,
+      "bt": 58.14,
+      "end": 59.95,
+      "lead": "cùng nhau xây dựng",
+      "big": [
+        "TRỢ LÝ AI"
+      ]
+    },
+    {
+      "t": 60.0,
+      "bt": 60.36,
+      "end": 61.5,
+      "lead": "chạy thử",
+      "big": [
+        "NGAY TẠI LỚP"
+      ]
+    },
+    {
+      "t": 61.5,
+      "bt": 61.5,
+      "end": 63.7,
+      "lead": "có",
+      "big": [
+        "CHUYÊN GIA",
+        "HƯỚNG DẪN"
+      ]
+    },
+    {
+      "t": 63.76,
+      "bt": 64.34,
+      "end": 65.4,
+      "lead": "và",
+      "big": [
+        "KHÔNG CẦN",
+        "LẬP TRÌNH"
+      ]
+    },
+    {
+      "t": 65.7,
+      "bt": 67.98,
+      "end": 71.8,
+      "lead": "hãy hình dung đội ngũ sẽ",
+      "big": [
+        "BỚT THỜI GIAN"
+      ]
+    },
+    {
+      "t": 71.82,
+      "bt": 71.96,
+      "end": 74.15,
+      "lead": "để",
+      "big": [
+        "TẬP TRUNG",
+        "TƯ VẤN"
+      ]
+    },
+    {
+      "t": 74.2,
+      "bt": 75.46,
+      "end": 77.4,
+      "lead": "đó chính là",
+      "big": [
+        "GIÁ TRỊ"
+      ]
+    },
+    {
+      "t": 77.52,
+      "bt": 77.78,
+      "end": 80.85,
+      "lead": "ngày",
+      "big": [
+        "30 THÁNG 10"
+      ]
+    },
+    {
+      "t": 80.94,
+      "bt": 81.28,
+      "end": 82.3,
+      "lead": "chỉ",
+      "big": [
+        "30 SUẤT"
+      ]
+    },
+    {
+      "t": 82.34,
+      "bt": 83.3,
+      "end": 84.8,
+      "lead": "dành thời gian cho",
+      "big": [
+        "THỰC HÀNH"
+      ]
+    },
+    {
+      "t": 85.0,
+      "bt": 85.66,
+      "end": 87.85,
+      "lead": "hãy nhắn lại",
+      "big": [
+        "“AI”"
+      ]
+    },
+    {
+      "t": 87.88,
+      "bt": 88.84,
+      "end": 93.7,
+      "lead": "đừng quên",
+      "big": [
+        "MANG THEO"
+      ]
+    },
+    {
+      "t": 93.8,
+      "bt": 95.2,
+      "end": 99.0,
+      "lead": "hẹn gặp lại tại",
+      "big": [
+        "HANTA AI",
+        "BASECAMP 2026"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "t": 29.64,
+      "end": 35.9,
+      "img": "media/ev-forum.jpg",
+      "x": 48,
+      "y": 569,
+      "w": 455,
+      "h": 212,
+      "rot": -4,
+      "label": "HIỆP HỘI DU LỊCH HÀ NỘI"
+    },
+    {
+      "t": 39.99,
+      "end": 45.05,
+      "img": "media/ev-speaker.jpg",
+      "x": 82,
+      "y": 585,
+      "w": 630,
+      "h": 396,
+      "rot": -5,
+      "label": "CHUYÊN GIA"
+    },
+    {
+      "t": 42.62,
+      "end": 45.05,
+      "img": "media/ev-talk.jpg",
+      "x": 322,
+      "y": 1090,
+      "w": 650,
+      "h": 398,
+      "rot": 4,
+      "label": "CHIA SẺ THỰC CHIẾN"
+    },
+    {
+      "t": 60.0,
+      "end": 63.7,
+      "img": "media/ev-class.jpg",
+      "x": 48,
+      "y": 578,
+      "w": 495,
+      "h": 214,
+      "rot": -4,
+      "label": "LỚP HỌC THỰC HÀNH"
+    }
+  ],
+  "labels": [
+    {
+      "t": 17.06,
+      "end": 20.3,
+      "text": "TÌM THÔNG TIN TOUR",
+      "x": 71,
+      "y": 510,
+      "rot": -3,
+      "style": "default"
+    },
+    {
+      "t": 18.38,
+      "end": 20.3,
+      "text": "CẬP NHẬT CHÍNH SÁCH",
+      "x": 416,
+      "y": 611,
+      "rot": 2,
+      "style": "default"
+    },
+    {
+      "t": 19.26,
+      "end": 21.55,
+      "text": "TRẢ LỜI CÂU HỎI LẶP LẠI",
+      "x": 75,
+      "y": 719,
+      "rot": -2,
+      "style": "default"
+    },
+    {
+      "t": 37.48,
+      "end": 40.22,
+      "text": "VƯỚNG MẮC",
+      "x": 86,
+      "y": 550,
+      "rot": -4,
+      "style": "default"
+    },
+    {
+      "t": 38.76,
+      "end": 40.22,
+      "text": "KIỂM TRA KẾT QUẢ",
+      "x": 337,
+      "y": 649,
+      "rot": 2,
+      "style": "default"
+    },
+    {
+      "t": 46.44,
+      "end": 50.66,
+      "text": "MARKETING",
+      "x": 80,
+      "y": 536,
+      "rot": -3,
+      "style": "expert"
+    },
+    {
+      "t": 47.16,
+      "end": 50.66,
+      "text": "KINH DOANH",
+      "x": 468,
+      "y": 532,
+      "rot": 3,
+      "style": "expert"
+    },
+    {
+      "t": 47.6,
+      "end": 50.66,
+      "text": "BỘ NÃO DOANH NGHIỆP",
+      "x": 57,
+      "y": 660,
+      "rot": -2,
+      "style": "expert"
+    },
+    {
+      "t": 49.24,
+      "end": 50.66,
+      "text": "TỰ ĐỘNG HOÁ AI",
+      "x": 589,
+      "y": 662,
+      "rot": 2,
+      "style": "expert"
+    },
+    {
+      "t": 62.38,
+      "end": 63.92,
+      "text": "TÌNH HUỐNG CỤ THỂ",
+      "x": 43,
+      "y": 1030,
+      "rot": -2,
+      "style": "side-note"
+    },
+    {
+      "t": 68.98,
+      "end": 71.9,
+      "text": "TÌM TÀI LIỆU",
+      "x": 85,
+      "y": 556,
+      "rot": -4,
+      "style": "default"
+    },
+    {
+      "t": 69.66,
+      "end": 71.9,
+      "text": "SOẠN CÂU TRẢ LỜI QUEN THUỘC",
+      "x": 148,
+      "y": 670,
+      "rot": 2,
+      "style": "default"
+    },
+    {
+      "t": 83.82,
+      "end": 85.31,
+      "text": "TRAO ĐỔI CHI TIẾT",
+      "x": 520,
+      "y": 505,
+      "rot": -3,
+      "style": "default"
+    },
+    {
+      "t": 94.6,
+      "end": 99.0,
+      "text": "Nhắn “AI” để nhận thông tin đăng ký",
+      "x": 454,
+      "y": 602,
+      "rot": 0,
+      "style": "closing"
+    }
+  ],
+  "checklists": [
+    {
+      "t": 2.05,
+      "end": 7.6,
+      "x": 40,
+      "y": 540,
+      "w": 308,
+      "rot": -3,
+      "title": "NHÂN SỰ MỚI",
+      "items": [
+        [
+          2.12,
+          "Hiểu sản phẩm"
+        ],
+        [
+          3.22,
+          "Tra cứu bảng giá"
+        ],
+        [
+          4.78,
+          "Viết nội dung"
+        ],
+        [
+          5.86,
+          "Chuẩn bị câu trả lời"
+        ]
+      ]
+    },
+    {
+      "t": 88.6,
+      "end": 93.7,
+      "x": 39,
+      "y": 552,
+      "w": 308,
+      "rot": -3,
+      "title": "CHECKLIST",
+      "items": [
+        [
+          89.16,
+          "Laptop"
+        ],
+        [
+          89.62,
+          "Tài liệu tour mẫu"
+        ],
+        [
+          91.68,
+          "Bài toán của anh chị"
+        ]
+      ]
+    }
+  ],
+  "tiles": {
+    "end": 29.2,
+    "items": [
+      [
+        27.22,
+        "doc",
+        "TÀI LIỆU",
+        76
+      ],
+      [
+        27.9,
+        "box",
+        "SẢN PHẨM",
+        384
+      ],
+      [
+        28.22,
+        "flow",
+        "QUY TRÌNH",
+        690
+      ]
+    ],
+    "y": 520
+  },
+  "date": {
+    "t": 77.7,
+    "end": 80.85,
+    "x": 83,
+    "y": 529,
+    "rot": -2,
+    "details_at": 79.06,
+    "day": "30",
+    "month": "THÁNG 10",
+    "address": "18 Lý Thường Kiệt",
+    "city": "Hà Nội"
+  },
+  "comment": {
+    "t": 85.2,
+    "type_at": 85.66,
+    "end": 87.85,
+    "y": 552,
+    "word": "AI",
+    "placeholder": "…",
+    "x": 80,
+    "arrow": true
+  },
+  "badge": {
+    "t": 64.94,
+    "end": 65.4,
+    "x": 48,
+    "y": 682,
+    "symbol": "</>",
+    "mark": "✕"
+  },
+  "logo": {
+    "t": 94.0,
+    "end": 99.0,
+    "y": 549,
+    "x": 49,
+    "img": "media/hanta-logo.png",
+    "label": "AI BASECAMP 2026"
+  },
+  "dots": [
+    [
+      39.85,
+      45.05
+    ]
+  ],
+  "audio": {
+    "gain_db": -1.4
+  }
+}

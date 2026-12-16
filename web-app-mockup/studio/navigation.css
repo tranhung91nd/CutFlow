@@ -1,0 +1,103 @@
+#cutflow{
+  & .cf-workspace{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding-inline:clamp(14px,1.75cqw,30px);max-width:1760px;margin:auto}
+  & .cf-workspace>.cf-layout{padding-inline:0;width:100%}
+  & #cf-menu,& #cf-menu-backdrop{display:none}
+  & #cf-nav{position:sticky;top:16px;align-self:start;margin:16px 0;display:flex;flex-direction:column;align-items:stretch;gap:8px;width:108px;height:calc(100dvh - 98px);min-height:440px;padding:10px 8px;background:var(--paper);border-radius:18px;border:1px solid var(--rule);box-shadow:0 2px 6px #1b1a4205}
+  & #cf-nav button{border-radius:13px;color:var(--muted)}
+  & #cf-collapse{align-self:center;width:38px;height:34px;margin-bottom:3px}
+  & #cf-collapse svg{width:20px;height:20px}
+  & #cf-nav .cf-nav-item{position:relative;flex-direction:column;gap:8px;min-height:78px;font-size:13px;letter-spacing:-.02em;font-weight:610}
+  & .cf-nav-item svg{width:23px;height:23px;stroke-width:1.7}
+  & #cf-nav button:hover{color:var(--violet);background:var(--bg)}
+  & #cf-nav button[aria-current=page]{background:var(--tint);color:var(--violet);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--violet) 17%,transparent);font-weight:700}
+  & #cf-preferences-open{margin-top:auto}
+  & #cf-preferences-open::before{content:'';position:absolute;top:-8px;inset-inline:8px;height:1px;background:var(--rule)}
+  & #cf-queue-count{position:absolute;top:5px;left:calc(50% + 5px);min-width:19px;height:19px;padding:0 5px;border-radius:12px;line-height:19px;text-align:center;color:#fff;background:#7541db;box-shadow:0 0 0 2px var(--paper);font-size:11px}
+  & #cf-nav.compact{width:62px;padding-inline:7px}
+  & #cf-nav.compact .cf-nav-item{min-height:48px}
+  & #cf-nav.compact .cf-nav-item span{display:none}
+  & #cf-nav.compact #cf-collapse svg{transform:scaleX(-1)}
+  & #cf-nav.compact #cf-queue-count{top:0}
+  & #cf-preferences .cf-model{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px;font-size:13px;font-weight:620}
+  & #cf-preferences #cf-model-panel{top:calc(100% + 6px);bottom:auto;width:min(254px,100%)}
+  & #cf-preferences select{position:static;opacity:1;height:auto;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:6px;width:100%;font-size:13.5px;background:var(--paper)}
+  & #cf-preferences .cf-heading h3{margin:0;font-size:13px}
+  & #cf-preferences select+.cf-heading{margin-top:19px}
+  & #cf-storage-path{margin:8px 0;padding:10px 12px;background:var(--bg);font-size:12.5px;border-radius:9px;overflow-wrap:anywhere}
+  & #cf-new-project{color:var(--violet)}
+  & #cf-projects-open{flex:none;min-height:32px;padding:0 10px;gap:4px;color:var(--violet);font-size:12px;border-radius:16px;background:var(--tint);border-color:var(--soft)}
+  & #cf-projects-open svg{width:14px}
+  & .cf-top .cf-actions,& .cf-top .cf-brand{flex-shrink:0}
+  & #cf-queue{width:min(660px,94%)}
+  & #cf-queue-new{margin:0 0 0 auto;min-height:36px;padding-inline:12px;font-size:13px}
+  & #cf-queue h3{margin:0;font-size:13px}
+  & #cf-project-list{margin:18px 0 20px}
+  & #cf-projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;margin-top:10px}
+  & #cf-projects button{justify-content:flex-start;text-align:left;padding:11px;border-radius:12px;border:1px solid var(--rule)}
+  & #cf-projects button:hover{background:var(--bg)}
+  & #cf-projects button[aria-current]{background:var(--tint);border-color:var(--violet)}
+  & #cf-projects span{display:grid;place-items:center;width:30px;height:30px;flex:none;background:var(--bg);color:var(--muted);font-size:12px;border-radius:9px;font-variant-numeric:tabular-nums}
+  & #cf-projects [aria-current] span{background:var(--cta);color:white}
+  & #cf-projects button>div{min-width:0}
+  & #cf-projects b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+  & #cf-projects small{font-size:11.5px;margin:1px 0 0}
+  & #cf-projects .has-ai small{color:var(--violet);font-weight:620}
+  & .cf-job-heading{border-top:1px solid var(--rule);padding-top:16px}
+  & #cf-job-summary{margin:0;color:var(--violet)}
+  & #cf-queue-empty{display:grid;justify-items:center;text-align:center;padding:24px 10px;gap:5px;margin-top:10px;border-radius:14px;background:var(--bg)}
+  & #cf-queue-empty svg{width:42px;height:42px;padding:10px;border-radius:13px;background:var(--tint);color:var(--violet);margin-bottom:6px}
+  & #cf-jobs article{margin-top:10px;padding:14px;border:1px solid var(--rule);border-radius:14px}
+  & #cf-jobs article>div{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  & #cf-jobs span{white-space:nowrap;background:var(--bg);color:var(--muted);font-size:11.5px;font-weight:620;padding:4px 9px;border-radius:14px}
+  & #cf-jobs [data-state=running] span{background:var(--tint);color:var(--violet)}
+  & #cf-jobs [data-state=done] span{background:light-dark(#ecfaf4,#183a30);color:light-dark(#167453,#89e4b8)}
+  & #cf-jobs [data-state=error] span{background:light-dark(#fff2f4,#492832);color:light-dark(#ae2746,#ffaaba)}
+  & #cf-jobs b{display:block;overflow-wrap:anywhere}
+  & #cf-jobs progress{width:100%;height:7px;margin-top:8px;accent-color:var(--cta)}
+  & #cf-jobs footer{display:flex;align-items:center;gap:8px;margin-top:10px}
+  & #cf-jobs footer small{flex:1;overflow-wrap:anywhere;margin:0}
+  & #cf-jobs button{padding:6px 10px;font-size:12.5px;flex:none;border-radius:9px;border:1px solid var(--line);color:var(--violet)}
+  & #cf-jobs button:hover{background:var(--tint)}
+  & #cf-queue p{font-size:12px}
+  @container studio (min-width:761px) and (max-width:990px){
+    & .cf-top,& .cf-actions{gap:8px}
+    & .cf-actions .cf-button{padding-inline:10px;font-size:12.5px;gap:5px}
+  }
+  @container studio (max-width:470px){
+    & #cf-queue{padding:14px}
+    & #cf-queue-new{font-size:12px;gap:4px;padding-inline:8px}
+    & #cf-projects{grid-template-columns:1fr}
+    & #cf-projects button{padding:7px 10px}
+    & #cf-projects button>div{display:flex;justify-content:space-between;align-items:center;gap:6px;flex:1}
+    & #cf-projects small{white-space:nowrap}
+    & #cf-jobs footer{flex-wrap:wrap;gap:6px}
+    & #cf-jobs footer small{flex-basis:100%}
+    & .cf-actions #cf-new-project{flex:1.35}
+    & #cf-projects-open{padding-inline:7px}
+    & .cf-top:has(#cf-projects-open:not([hidden])) .cf-brand{font-size:0;gap:0}
+  }
+  @container studio (min-width:1170px) and (max-width:1320px){
+    &:not(.chat-large) .cf-workspace>.cf-layout:not(.zoom){grid-template-columns:minmax(0,1.06fr) minmax(0,.97fr) minmax(0,1.1fr);gap:12px}
+    & .cf-workspace{gap:12px}
+    & #cf-nav:not(.compact){width:99px;padding-inline:6px}
+    & .cf-options .cf-formats button{padding-inline:6px;gap:6px}
+    & .cf-options .cf-formats button>svg{width:19px}
+  }
+  @container studio (min-width:761px) and (max-width:900px){
+    & .cf-workspace{gap:10px}
+    & .cf-workspace>.cf-layout:not(.zoom){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    & .cf-workspace .cf-options,& .cf-workspace .cf-preview{padding:11px}
+    & .cf-options .cf-formats button>svg,& #cf-modes svg,& .cf-source-tabs button svg{display:none}
+  }
+  @container studio (max-width:760px){
+    & .cf-workspace{display:block;padding:0}
+    & .cf-workspace>.cf-layout{padding-inline:10px}
+    & #cf-menu{display:inline-flex;flex:none}
+    & #cf-nav{display:none;position:fixed;z-index:51;left:10px;top:10px;bottom:10px;height:auto;min-height:0;overflow:auto;margin:0}
+    & #cf-nav.open{display:flex}
+    & #cf-menu-backdrop{display:block;position:fixed;inset:0;z-index:50;background:#15102b60}
+    & #cf-nav #cf-collapse{min-height:34px}
+    & .cf-top{gap:6px}
+    & #cf-name{flex:1;min-width:0}
+  }
+}

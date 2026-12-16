@@ -1,0 +1,4 @@
+interface:
+  display_name: "Talking Head Neon"
+  short_description: "Dựng lời thoại với chữ xanh và biểu tượng Neon"
+  default_prompt: "Dùng $noi-7-talking-head-neon để dựng video Talking Head từ nguồn và lời thoại của dự án CutFlow."

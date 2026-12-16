@@ -1,0 +1,4 @@
+interface:
+  display_name: "Talking Head VFX tương tác"
+  short_description: "Dựng hiệu ứng bám theo cử chỉ và giọng nói"
+  default_prompt: "Dùng $noi-8-talking-head-vfx dựng video của tôi với hiệu ứng bám theo cử chỉ và lời nói."

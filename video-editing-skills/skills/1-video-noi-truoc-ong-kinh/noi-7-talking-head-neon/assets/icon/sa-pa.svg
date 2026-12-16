@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Núi Sa Pa">
+ <defs>
+ <linearGradient id="base" x2="0.28" y2="1"><stop stop-color="#13506a"/><stop offset=".43" stop-color="#0a3048"/><stop offset="1" stop-color="#05162d"/></linearGradient>
+ <linearGradient id="rim" x2=".29" y2="1"><stop stop-color="#d8ffff"/><stop offset=".37" stop-color="#61f6ff"/><stop offset="1" stop-color="#0ebacb"/></linearGradient>
+ </defs>
+ <rect x="3" y="3" width="114" height="114" rx="34" fill="url(#base)" stroke="url(#rim)" stroke-width="4"/>
+ <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="39" cy="37" r="10.7" stroke="none" fill="#ffd17a"/>
+    <path d="M21 84 43 52Q45 49 47 52L56 65M40 85 70 36Q72 32 74 36L100 85Z" stroke="#6af3f8" fill="#0f526b"/>
+    <path d="M56.5 58 70 36Q72 32 74 36L86.5 59 76 55 70 61 64 55Z" stroke="#edffff" fill="#edffff" stroke-width="4" />
+    <path d="M21 85H44" stroke="#6af3f8"/></g>
+ </svg>

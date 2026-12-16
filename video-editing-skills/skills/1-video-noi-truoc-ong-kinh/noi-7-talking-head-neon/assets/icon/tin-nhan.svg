@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Nhắn tin">
+ <defs>
+ <linearGradient id="base" x2="0.28" y2="1"><stop stop-color="#13506a"/><stop offset=".43" stop-color="#0a3048"/><stop offset="1" stop-color="#05162d"/></linearGradient>
+ <linearGradient id="rim" x2=".29" y2="1"><stop stop-color="#d8ffff"/><stop offset=".37" stop-color="#61f6ff"/><stop offset="1" stop-color="#0ebacb"/></linearGradient>
+ </defs>
+ <rect x="3" y="3" width="114" height="114" rx="34" fill="url(#base)" stroke="url(#rim)" stroke-width="4"/>
+ <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42 82C30 80 23 72 23 60V49C23 36 33 28 47 28H73C87 28 97 36 97 49V60C97 74 87 82 74 82H60L40 96Z" stroke="#6af3f8" fill="#0e536a"/>
+    <g fill="#edffff" stroke="none"><circle cx="43" cy="55" r="5.1"/><circle cx="60" cy="55" r="5.1"/><circle cx="77" cy="55" r="5.1" fill="#ffd17a"/></g></g>
+ </svg>

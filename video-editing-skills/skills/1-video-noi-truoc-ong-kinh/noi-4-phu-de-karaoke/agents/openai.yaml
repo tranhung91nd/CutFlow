@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mẫu 4 · Phụ Đề Karaoke (nói trước ống kính)"
+  short_description: "dựng video người nói dọc 9:16 với phụ đề trắng đậm, từ đang nói đổi màu, vài cảnh chèn phủ kín khung"
+  default_prompt: "Dùng $noi-4-phu-de-karaoke dựng video nói trước máy quay của tôi."

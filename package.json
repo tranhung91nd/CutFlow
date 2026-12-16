@@ -1,0 +1,10 @@
+{
+  "name": "cutflow-local",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node start.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

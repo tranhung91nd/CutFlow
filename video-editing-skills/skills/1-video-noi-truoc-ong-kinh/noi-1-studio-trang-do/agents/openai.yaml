@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reel người nói studio trắng–đỏ"
+  short_description: "Tách người và ghế lên phông sáng, chữ đỏ hiện từng ký tự, tiếng ting, xuất MP4 1080p"
+  default_prompt: "Dùng $noi-1-studio-trang-do dựng video nói trước máy quay của tôi theo mẫu studio trắng–đỏ."

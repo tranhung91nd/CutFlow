@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mẫu 6 · Thẻ Vàng"
+  short_description: "Dựng Reel người nói với chữ vàng, thẻ động và B-roll"
+  default_prompt: "Dùng $noi-6-the-vang dựng Reel dọc từ video của tôi, giữ giọng thật và trám B-roll theo từng ý."

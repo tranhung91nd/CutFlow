@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mẫu 1 · Vàng Navy (video du lịch theo ngày)"
+  short_description: "Video dọc 9:16 bán tour: thẻ ngày, bản đồ mini, thanh tiến độ, Tour đã gồm, phụ đề; giao diện Vàng Navy"
+  default_prompt: "Dùng $du-lich-1-vang-navy dựng video tour dọc theo lịch trình này."

@@ -1,0 +1,42 @@
+{
+  "rvm/rvm_resnet50_fp32.torchscript": {
+    "url": "https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_resnet50_fp32.torchscript",
+    "sha256": "072adec3c75a1af773ec35d8b595612f8e3472b7a4b8a210684432b493376852"
+  },
+  "sam2.1-tiny-coreml/SAM2_1TinyImageEncoderFLOAT16.mlpackage/Data/com.apple.CoreML/model.mlmodel": {
+    "url": "https://huggingface.co/apple/coreml-sam2.1-tiny/resolve/39ae0a8a83e5e6cd196e804bf7cccc5f8171f306/SAM2_1TinyImageEncoderFLOAT16.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+    "sha256": "6cbc50301ee3ff4a9366083f9647e1f06762759542d8dd0fac394ebc3682cce7"
+  },
+  "sam2.1-tiny-coreml/SAM2_1TinyImageEncoderFLOAT16.mlpackage/Data/com.apple.CoreML/weights/weight.bin": {
+    "url": "https://huggingface.co/apple/coreml-sam2.1-tiny/resolve/39ae0a8a83e5e6cd196e804bf7cccc5f8171f306/SAM2_1TinyImageEncoderFLOAT16.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+    "sha256": "eab96eb8ff35720c79eedc0cac2a4ef32d685f9c994c39736027078528c48a97"
+  },
+  "sam2.1-tiny-coreml/SAM2_1TinyImageEncoderFLOAT16.mlpackage/Manifest.json": {
+    "url": "https://huggingface.co/apple/coreml-sam2.1-tiny/resolve/39ae0a8a83e5e6cd196e804bf7cccc5f8171f306/SAM2_1TinyImageEncoderFLOAT16.mlpackage/Manifest.json",
+    "sha256": "dd72aa75e3f2f92d0653696bf4d8350d87690d92b116b34912fe640f2b116e08"
+  },
+  "sam2.1-tiny-coreml/SAM2_1TinyMaskDecoderFLOAT16.mlpackage/Data/com.apple.CoreML/model.mlmodel": {
+    "url": "https://huggingface.co/apple/coreml-sam2.1-tiny/resolve/39ae0a8a83e5e6cd196e804bf7cccc5f8171f306/SAM2_1TinyMaskDecoderFLOAT16.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+    "sha256": "4601f302d4c6936e15de3a22089c2afe1fa009ef703f82147ff829b4be677577"
+  },
+  "sam2.1-tiny-coreml/SAM2_1TinyMaskDecoderFLOAT16.mlpackage/Data/com.apple.CoreML/weights/weight.bin": {
+    "url": "https://huggingface.co/apple/coreml-sam2.1-tiny/resolve/39ae0a8a83e5e6cd196e804bf7cccc5f8171f306/SAM2_1TinyMaskDecoderFLOAT16.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+    "sha256": "f5a8635981199fa1199007ed6798c61a326288548b74553b3c2ddb932fcdc8de"
+  },
+  "sam2.1-tiny-coreml/SAM2_1TinyMaskDecoderFLOAT16.mlpackage/Manifest.json": {
+    "url": "https://huggingface.co/apple/coreml-sam2.1-tiny/resolve/39ae0a8a83e5e6cd196e804bf7cccc5f8171f306/SAM2_1TinyMaskDecoderFLOAT16.mlpackage/Manifest.json",
+    "sha256": "dc6121b61ac560498080d55f9d5fb293cdb305f942a85adb5b71dc8e9d14a8aa"
+  },
+  "sam2.1-tiny-coreml/SAM2_1TinyPromptEncoderFLOAT16.mlpackage/Data/com.apple.CoreML/model.mlmodel": {
+    "url": "https://huggingface.co/apple/coreml-sam2.1-tiny/resolve/39ae0a8a83e5e6cd196e804bf7cccc5f8171f306/SAM2_1TinyPromptEncoderFLOAT16.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+    "sha256": "3a83c167d8bd63e80f86349a78c2ab0527ce97eca1f848a4ce57fe5351241fa3"
+  },
+  "sam2.1-tiny-coreml/SAM2_1TinyPromptEncoderFLOAT16.mlpackage/Data/com.apple.CoreML/weights/weight.bin": {
+    "url": "https://huggingface.co/apple/coreml-sam2.1-tiny/resolve/39ae0a8a83e5e6cd196e804bf7cccc5f8171f306/SAM2_1TinyPromptEncoderFLOAT16.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+    "sha256": "af466cf28ef8838f409c2bfd8cc0049b9efbf9db335d60a57dbfc5160af883f2"
+  },
+  "sam2.1-tiny-coreml/SAM2_1TinyPromptEncoderFLOAT16.mlpackage/Manifest.json": {
+    "url": "https://huggingface.co/apple/coreml-sam2.1-tiny/resolve/39ae0a8a83e5e6cd196e804bf7cccc5f8171f306/SAM2_1TinyPromptEncoderFLOAT16.mlpackage/Manifest.json",
+    "sha256": "0c0f9b80f0445017dac52f81e93aeb50b9c2c9918708c882df4a65671fda2bd4"
+  }
+}

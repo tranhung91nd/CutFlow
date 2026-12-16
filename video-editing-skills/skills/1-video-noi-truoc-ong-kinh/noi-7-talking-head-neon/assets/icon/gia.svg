@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Thẻ giá">
+ <defs>
+ <linearGradient id="base" x2="0.28" y2="1"><stop stop-color="#13506a"/><stop offset=".43" stop-color="#0a3048"/><stop offset="1" stop-color="#05162d"/></linearGradient>
+ <linearGradient id="rim" x2=".29" y2="1"><stop stop-color="#d8ffff"/><stop offset=".37" stop-color="#61f6ff"/><stop offset="1" stop-color="#0ebacb"/></linearGradient>
+ </defs>
+ <rect x="3" y="3" width="114" height="114" rx="34" fill="url(#base)" stroke="url(#rim)" stroke-width="4"/>
+ <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 57 55 30Q58 27 63 27H84Q93 27 93 36V57Q93 61 90 64L62 92Q56 98 50 92L28 70Q22 64 28 57Z" stroke="#6af3f8" fill="#0d5668"/>
+    <path d="M44 60 60 76M55 54 65 64" stroke="#edffff"/>
+    <circle cx="76" cy="44" r="6.6" fill="#ffd17a" stroke="none"/></g>
+ </svg>

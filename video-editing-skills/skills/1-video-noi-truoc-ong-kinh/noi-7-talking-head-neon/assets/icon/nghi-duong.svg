@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Nghỉ dưỡng">
+ <defs>
+ <linearGradient id="base" x2="0.28" y2="1"><stop stop-color="#13506a"/><stop offset=".43" stop-color="#0a3048"/><stop offset="1" stop-color="#05162d"/></linearGradient>
+ <linearGradient id="rim" x2=".29" y2="1"><stop stop-color="#d8ffff"/><stop offset=".37" stop-color="#61f6ff"/><stop offset="1" stop-color="#0ebacb"/></linearGradient>
+ </defs>
+ <rect x="3" y="3" width="114" height="114" rx="34" fill="url(#base)" stroke="url(#rim)" stroke-width="4"/>
+ <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M60 87C42 88 23 74 23 48C43 49 60 65 60 87ZM60 87C78 88 97 74 97 48C77 49 60 65 60 87Z" fill="#0c5162" stroke="#6af3f8"/>
+    <path d="M60 84C46 71 41 56 60 34 79 56 74 71 60 84Z" stroke="#edffff" fill="#125972"/>
+    <circle cx="60" cy="21" r="4.8" fill="#ffd17a" stroke="none"/>
+    <path d="M38 96Q60 100 82 96" stroke="#6af3f8" stroke-width="4.5"/></g>
+ </svg>

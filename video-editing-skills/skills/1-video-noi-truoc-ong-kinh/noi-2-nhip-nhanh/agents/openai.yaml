@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mẫu 2 · Nhịp Nhanh (nói trước ống kính)"
+  short_description: "dựng video người nói dọc 9:16 kiểu reel cắt cảnh 1–2 giây: màn chia đôi (cảnh chèn trên, người dưới), cận mặt, thẻ kính mờ, phụ đề 1–3 từ trong hộp tối, nhạc nền và tiếng động nhẹ"
+  default_prompt: "Dùng $noi-2-nhip-nhanh dựng video nói trước máy quay của tôi."

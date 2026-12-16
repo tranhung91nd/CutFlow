@@ -390,6 +390,11 @@
       <span>Mô hình AI</span>
       <button class="cf-model-pick" aria-expanded="false" aria-controls="cf-model-panel"><span></span><b></b></button>
     </div>
+    <section id="cf-ai-section" aria-labelledby="cf-ai-title">
+      <div class="cf-heading"><h3 id="cf-ai-title">Kết nối AI</h3><button id="cf-ai-refresh" class="cf-small-link"><i data-lucide="rotate-cw" aria-hidden="true"></i>Kiểm tra lại</button></div>
+      <div id="cf-ai-tools" role="list" aria-live="polite"></div>
+      <small>CutFlow dùng công cụ AI cài trên máy bạn. Bạn tự đăng nhập trong Terminal, CutFlow không lưu mật khẩu.</small>
+    </section>
     <label for="cf-default-voice">Giọng đọc quảng cáo</label>
     <select id="cf-default-voice"></select>
     <label for="cf-default-size">Chất lượng xuất</label>
@@ -454,6 +459,8 @@
           <button id="cf-tour-clear" aria-label="Bỏ link và nội dung tour" title="Bỏ link và nội dung tour" hidden><i data-lucide="x"></i></button>
         </div>
         <button id="cf-tour-read" class="cf-button">Đọc link</button>
+        <button id="cf-tour-pick" class="cf-button" title="Tải file chương trình tour: PDF, Word, RTF hoặc TXT"><i data-lucide="upload" aria-hidden="true"></i>Tải file</button>
+        <input id="cf-tour-file" type="file" accept=".pdf,.doc,.docx,.rtf,.txt,.md" hidden>
       </div>
       <small id="cf-tour-status" role="status" hidden></small>
       <details id="cf-tour-preview" hidden>
@@ -474,10 +481,8 @@
         <option>Gần gũi, tự nhiên</option><option>Hào hứng, sôi động</option>
         <option>Kể chuyện nhẹ nhàng</option><option>Sang trọng, tinh tế</option><option>Trực tiếp, chốt đơn</option>
       </select></label>
-      <label>Thời lượng<select id="cf-seconds">
-        <option value="15">15 giây</option><option value="30" selected>30 giây</option>
-        <option value="45">45 giây</option><option value="60">60 giây</option>
-      </select></label>
+      <label>Thời lượng (giây)<input id="cf-seconds" type="number" inputmode="numeric" min="5" max="600" step="1" value="30" list="cf-seconds-list" placeholder="Nhập số giây, ví dụ 90"></label>
+      <datalist id="cf-seconds-list"><option value="15"></option><option value="30"></option><option value="45"></option><option value="60"></option><option value="90"></option><option value="120"></option></datalist>
     </div>
     <div class="cf-ad-tools">
       <button id="cf-example">Xem ví dụ Hạ Long</button>

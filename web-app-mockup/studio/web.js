@@ -38,6 +38,7 @@ function cutflowSession(token,events){
       return rpc({action:'driveVideo',url,request},signal).finally(()=>downloads.delete(request))
     },
     attach:file=>post('/attachment',file,{'X-Cutflow-Name':encodeURIComponent(file.name)}),
+    tourFile:file=>post('/tour-file',file,{'X-Cutflow-Name':encodeURIComponent(file.name)}),
     writeAd:{postMessage:data=>rpc({...data,action:'writeAd'})},
     studio:{postMessage(data){
       if(data.action!=='keys')return rpc(data)

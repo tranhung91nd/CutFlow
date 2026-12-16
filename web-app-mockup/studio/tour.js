@@ -1,8 +1,8 @@
 window.createTourSource=function(el,call,refreshWriter){
-  const url=el('tour-url'),read=el('tour-read'),clear=el('tour-clear')
+  const url=el('tour-url'),read=el('tour-read'),clear=el('tour-clear'),pick=el('tour-pick'),file=el('tour-file')
   const preview=el('tour-preview'),source=el('tour-text'),status=el('tour-status')
   const product=el('product'),placeholder=product.placeholder
-  let request=0
+  let request=0,fileName=''
   el('tour').hidden=false
 
   function pageText(html){
@@ -35,31 +35,43 @@ window.createTourSource=function(el,call,refreshWriter){
   }
   function reset(){
     request++
+    fileName=''
     source.value=''
     preview.open=false
     preview.hidden=status.hidden=true
     clear.hidden=!url.value
     product.placeholder=url.value.trim()?'Có thể để trống khi dùng link':placeholder
-    read.disabled=el('write').disabled=false
+    read.disabled=pick.disabled=el('write').disabled=false
     read.textContent='Đọc link'
   }
   async function load(){
     const link=url.value.trim()
     if(!link){url.focus();return false}
+    return readSource(()=>call('readTour',{url:link}),read,'Đã đọc chương trình.')
+  }
+  async function loadFile(picked){
+    if(url.value){url.value='';reset()}
+    fileName=picked.name
+    clear.hidden=false
+    product.placeholder='Có thể để trống khi dùng file chương trình'
+    return readSource(()=>window.cutflowLocal.tourFile(picked),pick,'Đã đọc tệp '+picked.name+'.')
+  }
+  async function readSource(fetch,button,done){
     const id=++request
     preview.hidden=true
-    read.disabled=el('write').disabled=true
-    read.textContent='Đang đọc…'
+    read.disabled=pick.disabled=el('write').disabled=true
+    const label=button.lastChild.textContent
+    button.lastChild.textContent='Đang đọc…'
     status.hidden=true
     try{
-      const result=await call('readTour',{url:link})
+      const result=await fetch()
       if(id!==request)return false
       const text=(result.kind==='html'?pageText(result.content):result.content).trim()
       if(text.length<60)throw Error('Không tìm thấy đủ nội dung chương trình trên trang này.')
       source.value=text.slice(0,source.maxLength)
       preview.open=false
       const clipped=text.length>source.maxLength
-      status.textContent=clipped?'Đã lấy 20.000 ký tự đầu. Kiểm tra lại lịch trình và giá trước khi viết.':'Đã đọc chương trình. Bạn có thể kiểm tra lại trước khi viết.'
+      status.textContent=clipped?'Đã lấy 20.000 ký tự đầu. Kiểm tra lại lịch trình và giá trước khi viết.':done+' Bạn có thể kiểm tra lại trước khi viết.'
       status.classList.remove('error')
       return true
     }catch(e){
@@ -71,8 +83,9 @@ window.createTourSource=function(el,call,refreshWriter){
       return false
     }finally{
       if(id===request){
-        read.disabled=el('write').disabled=false
-        read.textContent='Đọc lại'
+        read.disabled=pick.disabled=el('write').disabled=false
+        button.lastChild.textContent=label
+        if(button===read)read.textContent='Đọc lại'
         status.hidden=preview.hidden=false
         refreshWriter()
       }
@@ -81,11 +94,13 @@ window.createTourSource=function(el,call,refreshWriter){
   url.oninput=reset
   url.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();read.click()}}
   read.onclick=load
+  pick.onclick=()=>file.click()
+  file.onchange=()=>{const picked=file.files[0];file.value='';if(picked)loadFile(picked)}
   clear.onclick=()=>{url.value='';url.dispatchEvent(new Event('input',{bubbles:true}));url.focus()}
   source.oninput=()=>{status.hidden=true}
   return {
     get text(){return source.value.trim()},
-    get linked(){return !!url.value.trim()},
+    get linked(){return !!url.value.trim()||!!fileName},
     load
   }
 }

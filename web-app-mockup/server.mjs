@@ -15,6 +15,7 @@ import { fetchTour } from './tour.mjs'
 import { omniVoices } from './voices.mjs'
 import { transcribe } from './speech.mjs'
 import { downloadDriveVideo } from './drive.mjs'
+import { aiTools, openLogin } from './ai-tools.mjs'
 
 process.chdir(dirname(fileURLToPath(import.meta.url)))
 const port = Number(process.env.CUTFLOW_PORT || 5175)
@@ -32,7 +33,7 @@ fs.mkdirSync(projectsRoot,{recursive:true,mode:0o700})
 const types = {'.js':'text/javascript', '.css':'text/css', '.woff2':'font/woff2', '.webp':'image/webp', '.wav':'audio/wav',
   '.mp4':'video/mp4', '.m4v':'video/mp4', '.webm':'video/webm', '.mov':'video/quicktime', '.mp3':'audio/mpeg'}
 const actions = new Set(['voices','library','sources','importSource','storage','chooseStorage','pause','resume','preview','movie','reveal','playNative','path','project','sync','edits',
-  'draft','saveDraft','livePreview','cancel','start','stop','keys','resize','writeAd','readTour','transcribe','driveVideo','chatSend','chatStop','chatReply','chatSteer'])
+  'draft','saveDraft','livePreview','cancel','start','stop','keys','resize','writeAd','readTour','transcribe','driveVideo','chatSend','chatStop','chatReply','chatSteer','aiTools','aiLogin'])
 const portable=process.env.CUTFLOW_PORTABLE==='1' || process.platform!=='darwin'
 const sources = fs.readdirSync('native').filter(n=>n.endsWith('.swift')).map(n=>'native/'+n)
 if(!portable)execFileSync('/usr/bin/swiftc',['-D','WEB_BRIDGE','-swift-version','5',...sources,'-o',worker],{stdio:'inherit'})
@@ -175,6 +176,31 @@ export const server=http.createServer(async(req,res)=>{
       s.attachments.set(key,{name,path,image})
       return json(200,{result:key})
     }
+    if(url==='/tour-file'){
+      const name=decodeURIComponent(req.headers['x-cutflow-name']||'')
+      const ext=extname(name).toLowerCase()
+      if(!/^\.(pdf|docx?|rtf|txt|md)$/.test(ext))return json(400,{error:'Hãy chọn tệp PDF, Word (.docx, .doc), RTF hoặc TXT.'})
+      const size=Number(req.headers['content-length'])
+      if(!size||size>12*1024*1024)return json(400,{error:'Tệp trống hoặc vượt quá 12 MB.'})
+      const chunks=[]
+      let read=0
+      for await(const chunk of req){read+=chunk.length;if(read>size)return deny(413);chunks.push(chunk)}
+      const data=Buffer.concat(chunks)
+      let content
+      if(ext==='.pdf'){
+        if(portable)throw Error('Đọc PDF cần bản Mac. Hãy dán nội dung tour bên dưới.')
+        content=await s.call({action:'tourPDF',content:data.toString('base64')})
+      }else if(ext==='.txt'||ext==='.md')content=data.toString('utf8')
+      else{
+        if(process.platform!=='darwin')throw Error('Đọc tệp Word cần macOS. Hãy lưu thành PDF hoặc dán nội dung tour.')
+        const path=join(root,s.token,randomUUID()+ext)
+        fs.writeFileSync(path,data,{mode:0o600})
+        try{content=(await promisify(execFile)('/usr/bin/textutil',['-convert','txt','-stdout',path],{maxBuffer:8*1024*1024})).stdout}
+        catch{throw Error('Không đọc được tệp Word này. Hãy lưu thành PDF hoặc dán nội dung tour.')}
+        finally{fs.rmSync(path,{force:true})}
+      }
+      return json(200,{result:{kind:'text',content}})
+    }
     if(url==='/upload'){
       const ext=req.headers['x-cutflow-ext']||''
       if(!/^(mp4|mov|m4v|webm|avi|mkv|mp3|m4a|aac|wav|ogg|flac|aif|aiff|opus)$/.test(ext))return json(400,{error:'Định dạng tệp chưa hỗ trợ.'})
@@ -193,6 +219,8 @@ export const server=http.createServer(async(req,res)=>{
     const data=JSON.parse(raw)
     if(!actions.has(data.action))return deny(400)
     if(data.action==='storage')return json(200,{result:projectsRoot})
+    if(data.action==='aiTools')return json(200,{result:await aiTools()})
+    if(data.action==='aiLogin')return json(200,{result:await openLogin(data.id)})
     if(data.action==='livePreview')return json(200,{result:await s.preview?.(data.file)||null})
     if(data.action==='draft')s.manual=data.manual===true
     if(data.action==='saveDraft'){

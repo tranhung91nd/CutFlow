@@ -79,7 +79,50 @@ window.initCutNavigation=({el,call,openDialog,showMessage,voice,getVoice,setVoic
     finally{change.disabled=false}
   }
   change.onclick=()=>directory(true)
+  const aiList=el('ai-tools'),aiRefresh=el('ai-refresh')
+  function aiCard(tool){
+    const card=document.createElement('div'),title=document.createElement('strong')
+    const badge=document.createElement('span'),version=document.createElement('span')
+    card.className='cf-ai-card'
+    card.setAttribute('role','listitem')
+    title.textContent=tool.name
+    const ok=tool.installed&&tool.loggedIn===true,warn=tool.installed&&tool.loggedIn===false
+    badge.className='cf-ai-badge'+(ok?' ok':warn?' warn':'')
+    badge.textContent=!tool.installed?'Chưa cài':ok?'Đã kết nối':warn?'Chưa đăng nhập':'Đã cài'
+    version.className='cf-ai-version'
+    version.textContent=tool.installed?tool.version:tool.install
+    card.append(title,badge,version)
+    const button=document.createElement('button')
+    button.className='cf-button'
+    if(!tool.installed){
+      button.textContent=tool.install.includes(' ')&&!/^Cài /.test(tool.install)?'Sao chép lệnh cài':'Xem hướng dẫn'
+      button.onclick=async()=>{
+        if(/^Cài /.test(tool.install))return showMessage('prefs-error',tool.install)
+        try{await navigator.clipboard.writeText(tool.install);button.textContent='Đã sao chép'}
+        catch{showMessage('prefs-error','Hãy chạy trong Terminal: '+tool.install)}
+      }
+    }else{
+      button.textContent=ok?'Đăng nhập lại':'Đăng nhập'
+      button.onclick=async()=>{
+        showMessage('prefs-error')
+        try{await call('aiLogin',{id:tool.id});button.textContent='Đã mở Terminal'}
+        catch(e){showMessage('prefs-error',e.message)}
+      }
+    }
+    card.append(button)
+    return card
+  }
+  async function checkAI(){
+    if(!call){aiList.textContent='Mở bản web local để kiểm tra kết nối AI.';aiRefresh.hidden=true;return}
+    aiRefresh.disabled=true
+    aiList.textContent='Đang kiểm tra Claude, Codex và Gemini…'
+    try{aiList.replaceChildren(...(await call('aiTools')).map(aiCard))}
+    catch(e){aiList.textContent='';showMessage('prefs-error',e.message)}
+    finally{aiRefresh.disabled=false}
+  }
+  aiRefresh.onclick=checkAI
   el('preferences-open').onclick=()=>{
+    checkAI()
     loadSpeakers()
     quality.value=size.value
     openDialog('preferences')

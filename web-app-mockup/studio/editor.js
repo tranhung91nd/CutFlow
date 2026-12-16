@@ -549,8 +549,13 @@ function createCutEditor(root,local){
     status('Bạn có thể thay thông tin trong ví dụ và viết lại.')
     refreshWriter()
   }
+  function adSeconds(){
+    const value=Math.round(Number(el('seconds').value))
+    return value>=5&&value<=600?value:30
+  }
+  el('seconds').onchange=()=>{el('seconds').value=adSeconds()}
   function adPrompt(){
-    const seconds=Number(el('seconds').value)
+    const seconds=adSeconds()
     const lines=[
       'Viết một lời thoại quảng cáo bằng tiếng Việt cho video '+(isWide()?'ngang 16:9':'dọc 9:16')+', mẫu '+skills[current].name+'.',
       'Thời lượng mong muốn '+seconds+' giây, khoảng '+seconds*3+'–'+seconds*4+' tiếng. Giọng văn '+el('tone').value.toLowerCase()+'.',
@@ -598,12 +603,12 @@ function createCutEditor(root,local){
       }catch{status('Chưa gửi được yêu cầu. Hãy mở CutFlow AI.command để viết trên Mac.',true)}
       return
     }
-    const controls=writer.querySelectorAll('input,select,textarea,#cf-use,#cf-example,#cf-write,#cf-tour-read,#cf-tour-clear')
+    const controls=writer.querySelectorAll('input,select,textarea,#cf-use,#cf-example,#cf-write,#cf-tour-read,#cf-tour-pick,#cf-tour-clear')
     controls.forEach(c=>c.disabled=true)
     writer.setAttribute('aria-busy','true')
     updateSession()
     pick('#cf-write span').textContent='Đang viết…'
-    status(engine()+' đang viết lời thoại '+el('seconds').value+' giây…')
+    status(engine()+' đang viết lời thoại '+adSeconds()+' giây…')
     try{
       const text=await cli.postMessage({...choice,prompt})
       if(!text?.trim())throw Error('Không nhận được lời thoại. Hãy thử lại.')
@@ -621,7 +626,7 @@ function createCutEditor(root,local){
   el('use').onclick=()=>{
     contents=draft.value.trim()
     notes=el('notes').value.trim()
-    adDuration=contents?Number(el('seconds').value):0
+    adDuration=contents?adSeconds():0
     writer.close()
     updateAd()
     syncLater()

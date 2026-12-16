@@ -325,9 +325,10 @@ window.createCutChat=function({el,ai,call,setup,confirmLink,projectReady,notifyC
     current.time=new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})
     const user=node('article',current.view,'','cf-user-msg')
     for(const file of attachments)attachment(user,file)
-    node('div',user,shown,'cf-user-text')
+    const bubble=node('div',user,job?'':text,'cf-user-text')
+    if(job){node('strong',bubble,shown,'cf-user-title');bubble.append(text)}
     const tools=node('div',user,'','cf-chat-buttons')
-    copy(tools,shown)
+    copy(tools,text)
     if(!job)button(tools,'Sửa',()=>{
       if(run)return
       input.value=text

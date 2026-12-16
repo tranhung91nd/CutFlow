@@ -14,10 +14,7 @@ function cutflowSession(token,events){
   }
   function receive(message){
     const {event,value}=JSON.parse(message.data)
-    if(event==='data')events.cutTerminalData?.(value)
-    if(event==='exit')events.cutTerminalExit?.(value)
     if(event==='chat')events.cutChatEvent?.(value)
-    if(event==='render')events.cutRenderEvent?.(value)
     if(event==='driveProgress')downloads.get(value.request)?.(value.loaded,value.total)
   }
   async function post(path,body,extra,signal){
@@ -28,7 +25,6 @@ function cutflowSession(token,events){
   }
   const rpc=(data,signal)=>post('/api',JSON.stringify(data),{'Content-Type':'application/json'},signal)
   const uploads=new WeakMap()
-  let keys=Promise.resolve()
   return {
     events,listen,chat:!!document.querySelector('meta[name="cutflow-chat"]'),live:!!document.querySelector('meta[name="cutflow-live"]'),
     transcribe:(source,signal)=>rpc({action:'transcribe',source},signal),
@@ -40,11 +36,7 @@ function cutflowSession(token,events){
     attach:file=>post('/attachment',file,{'X-Cutflow-Name':encodeURIComponent(file.name)}),
     tourFile:file=>post('/tour-file',file,{'X-Cutflow-Name':encodeURIComponent(file.name)}),
     writeAd:{postMessage:data=>rpc({...data,action:'writeAd'})},
-    studio:{postMessage(data){
-      if(data.action!=='keys')return rpc(data)
-      keys=keys.catch(()=>{}).then(()=>rpc(data))
-      return keys
-    }},
+    studio:{postMessage:data=>rpc(data)},
     upload(file){
       if(!uploads.has(file)){
         const ext=file.name.split('.').pop().toLowerCase()

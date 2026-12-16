@@ -3,7 +3,6 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CutFlow · Dựng video</title>
 <style>html{color-scheme:light dark;background:light-dark(#f5f6fa,#171821)}body{margin:0}</style>
-<link rel="stylesheet" href="studio/vendor/xterm.css">
 <link rel="stylesheet" href="studio/editor.css">
 <link rel="stylesheet" href="studio/library.css">
 <link rel="stylesheet" href="studio/workbench.css">
@@ -19,10 +18,10 @@
       <span class="cf-bar"></span>
       <button id="cf-name" aria-label="Đổi tên dự án"><span>Video mới</span><i data-lucide="pencil" aria-hidden="true"></i></button>
       <input id="cf-edit-name" maxlength="60" aria-label="Tên dự án" hidden>
-      <button id="cf-projects-open" class="cf-button" aria-haspopup="dialog" title="Chuyển dự án và xem hàng đợi" hidden><span></span><i data-lucide="chevron-down"></i></button>
+      <button id="cf-projects-open" class="cf-button" aria-haspopup="dialog" title="Chuyển dự án" hidden><span></span><i data-lucide="chevron-down"></i></button>
       <div class="cf-actions">
         <button class="cf-button" id="cf-new-project" hidden><i data-lucide="plus" aria-hidden="true"></i>Dựng video mới</button>
-        <button class="cf-button cf-main" id="cf-build"><i data-lucide="sparkles" aria-hidden="true"></i><span>Dựng với AI</span></button>
+        <button class="cf-button cf-main" id="cf-build" title="Tạo câu lệnh dựng từ thiết lập bên trái"><i data-lucide="sparkles" aria-hidden="true"></i><span>Tạo câu lệnh</span></button>
       </div>
     </div>
   </header>
@@ -38,9 +37,8 @@
       <button id="cf-shelf-open" class="cf-nav-item" aria-label="Kho video" title="Kho video" aria-haspopup="dialog">
         <i data-lucide="gallery-horizontal-end" aria-hidden="true"></i><span>Kho video</span>
       </button>
-      <button id="cf-queue-open" class="cf-nav-item" aria-label="Hàng đợi" title="Hàng đợi" aria-haspopup="dialog">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.1M3 12h.1M3 19h.1M7 5h13M7 12h3M7 19h2"/><circle cx="17" cy="16" r="5"/><path d="M17 13.5V16l1.6 1.1"/></svg>
-        <span>Hàng đợi</span><b id="cf-queue-count" hidden></b>
+      <button id="cf-queue-open" class="cf-nav-item" aria-label="Dự án đang mở" title="Dự án đang mở" aria-haspopup="dialog">
+        <i data-lucide="folder-open" aria-hidden="true"></i><span>Dự án</span>
       </button>
       <button id="cf-preferences-open" class="cf-nav-item" aria-label="Cài đặt" title="Cài đặt" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 2-.6 2.4-1.7 1L4.8 5 2.4 9l1.8 1.8v2.4L2.4 15l2.4 4 2.4-.4 1.7 1 .6 2.4h5l.6-2.4 1.7-1 2.4.4 2.4-4-1.8-1.8v-2.4L21.6 9l-2.4-4-2.4.4-1.7-1-.6-2.4Z"/><circle cx="12" cy="12" r="3.4"/></svg>
@@ -104,9 +102,7 @@
           </div>
           <div id="cf-find">
             <textarea id="cf-find-text" rows="2" maxlength="700" aria-label="Mô tả cảnh cần tìm" placeholder="Mô tả cảnh cần tìm trên TikTok, YouTube hoặc để AI dựa vào lời thoại…"></textarea>
-            <div><small>Ưu tiên nhiều lượt xem và thích (tim). Loại cảnh có chữ chèn.</small>
-              <button class="cf-button cf-main" id="cf-find-go"><i data-lucide="sparkles"></i>Tìm video</button>
-            </div>
+            <small>AI sẽ tìm khi bạn dán câu lệnh sang Claude Code hoặc Gemini. Ưu tiên nhiều lượt xem và thích (tim), loại cảnh có chữ chèn.</small>
           </div>
           <button class="cf-drop" id="cf-drop" hidden>
             <span class="cf-cloud"><i data-lucide="cloud-upload" aria-hidden="true"></i></span>
@@ -140,7 +136,7 @@
           <label><input type="checkbox" id="cf-normalize" checked>Cân bằng âm lượng</label>
         </div>
         <details>
-          <summary>Tùy chọn khi dựng với AI</summary>
+          <summary>Tùy chọn thêm vào câu lệnh</summary>
           <div class="cf-speech-settings">
             <label><input type="checkbox" id="cf-remove-fillers">Cắt từ đệm, câu nói vấp hoặc lặp</label>
             <label><input type="checkbox" id="cf-suggest-shorten">Đề xuất đoạn có thể rút gọn</label>
@@ -207,7 +203,7 @@
         </div>
         <div id="cf-broll-auto">
           <textarea id="cf-broll-query" aria-label="Mô tả cảnh minh họa" rows="2" maxlength="700" placeholder="Để trống để AI tìm cảnh theo lời nói hoặc mô tả cảnh bạn muốn…"></textarea>
-          <div><small>Ưu tiên nhiều lượt xem và thích, không có chữ chèn.</small><button class="cf-button" id="cf-broll-go">Tìm cảnh</button></div>
+          <small>AI sẽ tìm khi bạn dán câu lệnh. Ưu tiên nhiều lượt xem và thích, không có chữ chèn.</small>
         </div>
         <div id="cf-broll-upload" hidden>
           <input type="file" accept="video/*,.mov,.mp4,.webm" id="cf-broll-files" multiple hidden>
@@ -238,7 +234,6 @@
       <div class="cf-heading">
         <h2>Xem trước</h2>
         <span id="cf-kind">Video mẫu</span>
-        <button id="cf-view-source" class="cf-small-link" hidden>Xem gốc</button>
         <label class="cf-quality"><span>1080p</span><i data-lucide="chevron-down" aria-hidden="true"></i>
           <select id="cf-size" aria-label="Độ phân giải">
             <option value="1080">1080p · Full HD</option><option value="720">720p · HD</option>
@@ -248,19 +243,13 @@
       <div class="cf-stage">
         <div id="cf-preview-empty" hidden>
           <i data-lucide="clapperboard" aria-hidden="true"></i>
-          <strong>Bản dựng sẽ hiện ở đây</strong>
+          <strong>Video gốc sẽ hiện ở đây</strong>
           <small id="cf-preview-note"></small>
-        </div>
-        <div id="cf-preview-wait" role="status" hidden>
-          <i data-lucide="clapperboard" aria-hidden="true"></i>
-          <strong>AI đang chuẩn bị bản xem thử</strong>
-          <small>Đoạn đầu tiên sẽ hiện ở đây ngay khi có thể phát.</small>
         </div>
         <div id="cf-frame">
           <video id="cf-video" playsinline preload="metadata" aria-label="Video minh họa" ></video>
           <img id="cf-still" alt="" >
           <button id="cf-screen" aria-label="Phát hoặc tạm dừng video"></button>
-          <video id="cf-ai-video" controls playsinline aria-label="Bản dựng" hidden></video>
         </div>
       </div>
       <div id="cf-player">
@@ -284,27 +273,10 @@
       </div>
       <small id="cf-issue" role="alert" hidden></small>
       <div id="cf-export">
-        <div id="cf-versions" hidden>
-          <button id="cf-view-other" class="cf-small-link" hidden></button>
-          <button id="cf-save-draft" class="cf-small-link" hidden><i data-lucide="save" aria-hidden="true"></i>Lưu vào kho</button>
-        </div>
         <div class="cf-render-tools">
           <button id="cf-settings" class="cf-button"><i data-lucide="sliders-horizontal" aria-hidden="true"></i>Điều chỉnh</button>
-          <button id="cf-render" class="cf-button cf-main"><i data-lucide="clapperboard" aria-hidden="true"></i><span>Chỉnh sửa nhanh</span></button>
         </div>
-        <div id="cf-local-task" hidden>
-          <progress id="cf-local-progress" max="1" aria-label="Tiến độ chỉnh sửa nhanh"></progress>
-          <div><span id="cf-local-state" role="status"></span><button id="cf-local-cancel">Hủy</button></div>
-        </div>
-        <div id="cf-task" hidden>
-          <div>
-            <span class="cf-render-icon" aria-hidden="true"><i data-lucide="sparkles"></i></span>
-            <div><span id="cf-render-state" role="status"></span><small id="cf-render-spec"></small></div>
-            <button id="cf-cancel">Dừng</button><button id="cf-watch" hidden>Xem bản dựng</button>
-          </div>
-          <div id="cf-progress" role="progressbar" aria-labelledby="cf-render-state" hidden></div>
-        </div>
-        <small id="cf-render-hint"></small>
+        <small id="cf-render-hint">“Điều chỉnh” ghi mốc cắt, khung hình và âm lượng vào câu lệnh. CutFlow không tự dựng video.</small>
       </div>
     </section>
     <aside id="cf-chat" aria-label="Chat với AI">
@@ -312,38 +284,30 @@
         <h2><i data-lucide="messages-square" aria-hidden="true"></i>Chat với AI</h2>
         <button class="cf-icon" id="cf-history" hidden aria-label="Lịch sử trò chuyện" title="Lịch sử trò chuyện"><i data-lucide="rotate-ccw"></i></button>
         <button class="cf-icon" id="cf-new-chat" hidden aria-label="Cuộc trò chuyện mới" title="Cuộc trò chuyện mới"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6M10 11l8-8a2.2 2.2 0 0 1 3 3l-8 8-4 1z"/></svg></button>
-        <button class="cf-icon" id="cf-connect" aria-label="Mở phiên nâng cao" title="Mở phiên nâng cao riêng trong cùng dự án"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg></button>
         <button class="cf-icon" id="cf-folder" hidden aria-label="Mở thư mục dự án" title="Mở thư mục dự án"><i data-lucide="folder-open" aria-hidden="true"></i></button>
         <button class="cf-icon" id="cf-enlarge-chat" aria-label="Mở rộng hoặc thu nhỏ chat" title="Mở rộng hoặc thu nhỏ"><i data-lucide="maximize-2" aria-hidden="true"></i></button>
       </div>
       <div class="cf-conversation">
         <div id="cf-greeting">
           <span class="cf-emblem"><i data-lucide="sparkles" aria-hidden="true"></i></span>
-          <h3>Bạn muốn chỉnh gì?</h3>
-          <p>AI có thể dùng thiết lập video hiện tại để cắt cảnh, chỉnh âm thanh và viết lời thoại.</p>
+          <h3>Viết câu lệnh dựng video</h3>
+          <p>Chọn thiết lập bên trái rồi tạo câu lệnh. Nhắn AI để viết lại, sau đó sao chép sang Claude Code hoặc Gemini.</p>
+          <button class="cf-button cf-main" id="cf-greet-prompt"><i data-lucide="sparkles" aria-hidden="true"></i>Tạo câu lệnh từ thiết lập</button>
           <div id="cf-ideas">
-            <button><i data-lucide="scissors" aria-hidden="true"></i>Cắt khoảng lặng đầu video</button>
-            <button><i data-lucide="audio-lines" aria-hidden="true"></i>Hạ nhạc nền khi có lời thoại</button>
-            <button><i data-lucide="film" aria-hidden="true"></i>Thử cách mở đầu khác</button>
+            <button><i data-lucide="scissors" aria-hidden="true"></i>Viết gọn câu lệnh, giữ đủ thông số</button>
+            <button><i data-lucide="film" aria-hidden="true"></i>Nhấn mạnh 3 giây mở đầu thu hút</button>
+            <button><i data-lucide="audio-lines" aria-hidden="true"></i>Thêm bước tự kiểm tra hình và tiếng trước khi xuất</button>
           </div>
         </div>
         <div id="cf-messages" hidden tabindex="0" aria-label="Tin nhắn" role="log"></div>
         <button id="cf-latest" hidden title="Đến tin mới nhất" aria-label="Đến tin mới nhất"><i data-lucide="arrow-up"></i></button>
-        <div id="cf-terminal" hidden></div>
-      </div>
-      <div id="cf-session" hidden><span id="cf-connected"></span><button id="cf-disconnect">Đóng phiên</button></div>
-      <button class="cf-button" id="cf-proposal" hidden>Kiểm tra thay đổi AI đề xuất</button>
-      <div id="cf-auto-commands" hidden>
-        <span role="status">Đang tự duyệt mọi lệnh trong chat này</span>
-        <button id="cf-stop-auto" aria-label="Tắt cho phép liên tục">Tắt</button>
       </div>
       <div id="cf-compose">
         <section id="cf-attachments" hidden aria-label="Tệp đính kèm"></section>
-        <input id="cf-chat-files" type="file" multiple hidden accept=".jpg,.jpeg,.png,.webp,.gif,.txt,.md,.srt,.vtt,.pdf,.csv,.json,.docx,.xlsx">
-        <textarea id="cf-chat-text" rows="2" placeholder="Nhắn yêu cầu chỉnh video…" aria-label="Yêu cầu gửi AI"></textarea>
+        <input id="cf-chat-files" type="file" multiple hidden accept=".jpg,.jpeg,.png,.webp,.gif">
+        <textarea id="cf-chat-text" rows="2" placeholder="Nhắn AI cách viết lại câu lệnh…" aria-label="Yêu cầu viết lại câu lệnh"></textarea>
         <div>
-          <button id="cf-attach" hidden title="Thêm ảnh, tài liệu hoặc phụ đề" aria-label="Đính kèm tệp"><i data-lucide="plus"></i></button>
-          <button id="cf-context" title="Đính kèm thiết lập video" aria-label="Đính kèm thiết lập video"><i data-lucide="paperclip" aria-hidden="true"></i><span>Thiết lập video</span></button>
+          <button id="cf-attach" title="Thêm ảnh minh họa cho yêu cầu" aria-label="Đính kèm ảnh"><i data-lucide="plus"></i></button>
           <div class="cf-model">
             <button class="cf-model-pick" aria-expanded="false" aria-controls="cf-model-panel"><span></span><b></b></button>
             <div id="cf-model-panel" hidden>
@@ -363,25 +327,18 @@
           <button id="cf-insert" aria-label="Gửi tin nhắn"><i data-lucide="arrow-up" aria-hidden="true"></i></button>
         </div>
       </div>
-      <small id="cf-chat-status" role="status">Bạn có thể nhắn thêm yêu cầu khi AI đang dựng.</small>
+      <small id="cf-chat-status" role="status"></small>
     </aside>
     </div>
   </div>
   <dialog id="cf-queue" aria-labelledby="cf-queue-title">
     <div class="cf-heading">
-      <h2 id="cf-queue-title">Hàng đợi</h2>
+      <h2 id="cf-queue-title">Dự án đang mở</h2>
       <button class="cf-button cf-main" id="cf-queue-new" hidden><i data-lucide="plus" aria-hidden="true"></i>Dựng video mới</button>
-      <button class="cf-icon cf-close" aria-label="Đóng hàng đợi"><i data-lucide="x"></i></button>
+      <button class="cf-icon cf-close" aria-label="Đóng danh sách dự án"><i data-lucide="x"></i></button>
     </div>
-    <div id="cf-project-list" hidden>
-      <h3>Dự án đang mở</h3>
-      <div id="cf-projects"></div>
-    </div>
-    <div class="cf-heading cf-job-heading"><h3>Video dựng với AI</h3><small id="cf-job-summary"></small></div>
-    <div id="cf-queue-empty"><i data-lucide="clapperboard"></i><b>Chưa có lượt dựng</b><small>Chọn “Dựng với AI” trong một dự án để bắt đầu.</small></div>
-    <div id="cf-jobs"></div>
+    <div id="cf-projects"></div>
     <small id="cf-queue-error" class="error" role="alert" hidden></small>
-    <p>AI dựng lần lượt theo mẫu đã chọn. Giữ tab này mở để theo dõi và trả lời khi AI cần xác nhận.</p>
   </dialog>
   <dialog id="cf-preferences" aria-labelledby="cf-preferences-title">
     <div class="cf-heading"><h2 id="cf-preferences-title">Cài đặt</h2><button class="cf-icon cf-close" aria-label="Đóng cài đặt"><i data-lucide="x"></i></button></div>
@@ -504,34 +461,25 @@
   </dialog>
   <dialog id="cf-tune" aria-labelledby="cf-tune-label">
     <div class="cf-heading"><h2 id="cf-tune-label">Điều chỉnh video</h2><button class="cf-icon cf-close" aria-label="Đóng"><i data-lucide="x" aria-hidden="true"></i></button></div>
-    <p id="cf-tune-note"></p>
+    <p>Các mốc cắt, khung hình và âm lượng được ghi vào câu lệnh dựng.</p>
     <div class="cf-ad-fields">
       <label>Bắt đầu (giây)<input type="number" min="0" step="0.1" id="cf-in" value="0"></label>
       <label>Kết thúc (giây)<input type="number" min="0" step="0.1" id="cf-out" placeholder="Đến hết video"></label>
     </div>
     <label class="cf-switch"><input type="checkbox" id="cf-fit">Giữ trọn hình, thêm viền khi khác tỷ lệ</label>
-    <label><span id="cf-volume-label">Âm thanh gốc</span> <output id="cf-original-pct">100%</output><input id="cf-original" type="range" min="0" max="100" value="100"></label>
+    <label>Âm thanh gốc <output id="cf-original-pct">100%</output><input id="cf-original" type="range" min="0" max="100" value="100"></label>
     <label>Âm lượng nhạc <output id="cf-track-pct">20%</output><input id="cf-track-volume" type="range" min="0" max="100" value="20"></label>
     <small id="cf-tune-error" role="alert" hidden></small>
-    <div class="cf-render-tools"><button class="cf-button" id="cf-keep">Lưu thiết lập</button><button class="cf-button cf-main" id="cf-rebuild">Chỉnh sửa nhanh</button></div>
-  </dialog>
-  <dialog id="cf-confirm" aria-labelledby="cf-confirm-label">
-    <div class="cf-heading"><h2 id="cf-confirm-label"></h2><button class="cf-icon cf-close" aria-label="Đóng"><i data-lucide="x" aria-hidden="true"></i></button></div>
-    <p id="cf-confirm-message"></p>
-    <div class="cf-render-tools"><button class="cf-button cf-close">Quay lại</button><button id="cf-ok" class="cf-button cf-main"></button></div>
+    <div class="cf-render-tools"><button class="cf-button cf-main" id="cf-keep">Lưu thiết lập</button></div>
   </dialog>
   <dialog id="cf-result" aria-labelledby="cf-result-label">
     <div class="cf-heading"><h2 id="cf-result-label">Lệnh dựng video</h2><button class="cf-icon cf-close" aria-label="Đóng lệnh dựng"><i data-lucide="x" aria-hidden="true"></i></button></div>
     <textarea id="cf-prompt" rows="9" aria-label="Lệnh dựng video"></textarea>
     <p id="cf-guide"></p>
-    <div class="cf-render-tools"><button class="cf-button" id="cf-copy"><i data-lucide="copy" aria-hidden="true"></i><span aria-live="polite">Sao chép lệnh</span></button>
-    <button id="cf-to-chat" class="cf-button cf-main">Đưa vào chat<i data-lucide="arrow-right" aria-hidden="true"></i></button></div>
+    <div class="cf-render-tools"><button class="cf-button cf-main" id="cf-copy"><i data-lucide="copy" aria-hidden="true"></i><span aria-live="polite">Sao chép lệnh</span></button></div>
   </dialog>
 </div>
 <script src="studio/vendor/icons.js"></script>
-<script src="studio/vendor/xterm.js"></script>
-<script src="studio/vendor/addon-fit.js"></script>
-<script src="studio/console.js"></script>
 <script src="studio/library.js"></script>
 <script src="studio/models.js"></script>
 <script src="studio/chat-format.js"></script>

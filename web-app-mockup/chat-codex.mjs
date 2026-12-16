@@ -174,7 +174,7 @@ export function createCodex(cwd, emit, resumeId) {
     await request('initialize', {clientInfo:{name:'cutflow', title:'CutFlow', version:'1.0.0'},
       capabilities:{experimentalApi:true, requiredHumanApproval:true, requestAttestation:false}})
     write({method:'initialized', params:{}})
-    const params = {cwd, model, sandbox:'workspace-write', approvalPolicy:'on-request', approvalsReviewer:'user'}
+    const params = {cwd, model, sandbox:'read-only', approvalPolicy:'never', approvalsReviewer:'user'}
     const result = thread ? await request('thread/resume', {...params, threadId:thread, excludeTurns:true})
       : await request('thread/start', params)
     if (result.approvalsReviewer && result.approvalsReviewer !== 'user')

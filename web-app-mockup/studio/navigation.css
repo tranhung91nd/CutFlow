@@ -12,12 +12,10 @@
   & #cf-nav button[aria-current=page]{background:var(--tint);color:var(--violet);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--violet) 17%,transparent);font-weight:700}
   & #cf-preferences-open{margin-top:auto}
   & #cf-preferences-open::before{content:'';position:absolute;top:-8px;inset-inline:8px;height:1px;background:var(--rule)}
-  & #cf-queue-count{position:absolute;top:5px;left:calc(50% + 5px);min-width:19px;height:19px;padding:0 5px;border-radius:12px;line-height:19px;text-align:center;color:#fff;background:#7541db;box-shadow:0 0 0 2px var(--paper);font-size:11px}
   & #cf-nav.compact{width:62px;padding-inline:7px}
   & #cf-nav.compact .cf-nav-item{min-height:48px}
   & #cf-nav.compact .cf-nav-item span{display:none}
   & #cf-nav.compact #cf-collapse svg{transform:scaleX(-1)}
-  & #cf-nav.compact #cf-queue-count{top:0}
   & #cf-preferences{width:min(780px,94%);padding:26px 32px}
   & #cf-preferences h2{font-size:21px}
   & #cf-preferences>p{font-size:14px}
@@ -43,8 +41,6 @@
   & .cf-top .cf-actions,& .cf-top .cf-brand{flex-shrink:0}
   & #cf-queue{width:min(660px,94%)}
   & #cf-queue-new{margin:0 0 0 auto;min-height:36px;padding-inline:12px;font-size:13px}
-  & #cf-queue h3{margin:0;font-size:13px}
-  & #cf-project-list{margin:18px 0 20px}
   & #cf-projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;margin-top:10px}
   & #cf-projects button{justify-content:flex-start;text-align:left;padding:11px;border-radius:12px;border:1px solid var(--rule)}
   & #cf-projects button:hover{background:var(--bg)}
@@ -55,23 +51,6 @@
   & #cf-projects b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
   & #cf-projects small{font-size:11.5px;margin:1px 0 0}
   & #cf-projects .has-ai small{color:var(--violet);font-weight:620}
-  & .cf-job-heading{border-top:1px solid var(--rule);padding-top:16px}
-  & #cf-job-summary{margin:0;color:var(--violet)}
-  & #cf-queue-empty{display:grid;justify-items:center;text-align:center;padding:24px 10px;gap:5px;margin-top:10px;border-radius:14px;background:var(--bg)}
-  & #cf-queue-empty svg{width:42px;height:42px;padding:10px;border-radius:13px;background:var(--tint);color:var(--violet);margin-bottom:6px}
-  & #cf-jobs article{margin-top:10px;padding:14px;border:1px solid var(--rule);border-radius:14px}
-  & #cf-jobs article>div{display:flex;justify-content:space-between;align-items:center;gap:10px}
-  & #cf-jobs span{white-space:nowrap;background:var(--bg);color:var(--muted);font-size:11.5px;font-weight:620;padding:4px 9px;border-radius:14px}
-  & #cf-jobs [data-state=running] span{background:var(--tint);color:var(--violet)}
-  & #cf-jobs [data-state=done] span{background:light-dark(#ecfaf4,#183a30);color:light-dark(#167453,#89e4b8)}
-  & #cf-jobs [data-state=error] span{background:light-dark(#fff2f4,#492832);color:light-dark(#ae2746,#ffaaba)}
-  & #cf-jobs b{display:block;overflow-wrap:anywhere}
-  & #cf-jobs progress{width:100%;height:7px;margin-top:8px;accent-color:var(--cta)}
-  & #cf-jobs footer{display:flex;align-items:center;gap:8px;margin-top:10px}
-  & #cf-jobs footer small{flex:1;overflow-wrap:anywhere;margin:0}
-  & #cf-jobs button{padding:6px 10px;font-size:12.5px;flex:none;border-radius:9px;border:1px solid var(--line);color:var(--violet)}
-  & #cf-jobs button:hover{background:var(--tint)}
-  & #cf-queue p{font-size:12px}
   @container studio (min-width:761px) and (max-width:990px){
     & .cf-top,& .cf-actions{gap:8px}
     & .cf-actions .cf-button{padding-inline:10px;font-size:12.5px;gap:5px}
@@ -83,8 +62,6 @@
     & #cf-projects button{padding:7px 10px}
     & #cf-projects button>div{display:flex;justify-content:space-between;align-items:center;gap:6px;flex:1}
     & #cf-projects small{white-space:nowrap}
-    & #cf-jobs footer{flex-wrap:wrap;gap:6px}
-    & #cf-jobs footer small{flex-basis:100%}
     & .cf-actions #cf-new-project{flex:1.35}
     & #cf-projects-open{padding-inline:7px}
     & .cf-top:has(#cf-projects-open:not([hidden])) .cf-brand{font-size:0;gap:0}

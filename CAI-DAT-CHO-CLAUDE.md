@@ -41,6 +41,6 @@ ASR="$HOME/.tour-ad-video/asr"
 ## Kiểm tra bàn giao
 
 - Kiểm tra **Mẫu dựng** có video demo. Chọn **Theo video tham chiếu** và kiểm tra mục gắn link hoặc tệp riêng. Mục xem trước chính hiển thị nguồn hoặc bản dựng.
-- Mở một video thử ngắn có giọng nói, kiểm tra chép lời rồi dùng **Chỉnh sửa nhanh** để thử xuất tệp cục bộ. Chỉ chạy **Dựng với AI** khi bạn muốn dùng hạn mức.
+- Mở một video thử ngắn có giọng nói, kiểm tra chép lời rồi bấm **Tạo câu lệnh**. Sao chép câu lệnh sang Claude Code hoặc Gemini để dựng. Chat viết lại câu lệnh có dùng hạn mức của tài khoản AI.
 - Dự án mặc định nằm tại `~/Documents/CutFlow/CutFlow Projects`. Video hoàn tất nằm trong thư mục `renders` của từng dự án. Kho nguồn nằm cạnh thư mục dự án tại `~/Documents/CutFlow/CutFlow Sources`. Khi đổi nơi lưu trong Cài đặt, CutFlow ghi đường dẫn vào `.cutflow-storage` trên máy hiện tại.
 - Gói chỉ kèm mã, hướng dẫn và tài nguyên mẫu. Tài khoản, lịch sử chat, dự án làm việc, kho nguồn cá nhân, hồ sơ giọng riêng, môi trường cài đặt và mô hình AI cần được thiết lập riêng trên máy mới.

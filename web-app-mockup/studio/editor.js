@@ -118,7 +118,7 @@ function createCutEditor(root,local){
     const p=widget?.privateContent || widget?.modelContent
     const id=skills.findIndex(s=>s.id===p?.skill)
     if(id!==-1){
-      switchMode(skills[id].reference?p.mode==='talking-head':skills[id].talking)
+      switchMode(p.mode?p.mode==='talking-head':skills[id].talking)
       if(talking)headWide=!!p.wide
       else adWide=!!p.wide
       if([...voice.options].some(o=>o.value===p.voice))preferred=p.voice
@@ -141,14 +141,6 @@ function createCutEditor(root,local){
   }
   function choose(id){
     const target=skills[id]
-    if(!target.reference&&talking!==target.talking){
-      const previous=file,oldLink=link
-      switchMode(target.talking)
-      if(!file&&!link&&!el('url').value){
-        if(previous)addFile(previous)
-        else if(oldLink){el('url').value=oldLink;addLink()}
-      }
-    }
     if(current!==id)selectSkill(id)
     save()
     if(target.reference)el('reference').scrollIntoView({block:'nearest'})
@@ -703,6 +695,12 @@ function createCutEditor(root,local){
     }
     return sourceMode!=='paste'||!el('url').value.trim()||addLink()
   }
+  function searchSites(query=''){
+    const tiktok=/tik\s*tok/i.test(query), youtube=/you\s*tube/i.test(query)
+    if(tiktok&&!youtube)return 'chỉ trên TikTok, không dùng YouTube,'
+    if(youtube&&!tiktok)return 'chỉ trên YouTube, không dùng TikTok,'
+    return 'trên TikTok và YouTube'
+  }
   function writeBrief(cfg){
     const {wide,quality,start,end,fit,sourceVolume,musicVolume,speech}=cfg.options
     const skill=skills.find(s=>s.id===cfg.skill)
@@ -713,7 +711,7 @@ function createCutEditor(root,local){
       speech?[speech.trimSilence&&'Cắt khoảng lặng',speech.denoise&&'Lọc tạp âm',speech.normalize&&'Cân bằng âm lượng',speech.removeFillers&&'Cắt từ đệm, câu vấp hoặc lặp',speech.suggestShorten&&'Đề xuất đoạn rút gọn để duyệt',speech.findHook&&'Đề xuất câu mở đầu để duyệt'].filter(Boolean).join(' · '):'',
       speech?(cfg.broll.mode==='none'?'Không chèn cảnh minh họa.':'Chỉ chèn cảnh minh họa tắt tiếng theo từng câu, giữ nguyên tiếng người nói. Dùng nguồn broll đã chọn.'):'',
       cfg.broll?.folderUrl?'Chọn cảnh theo lời nói từ thư mục Google Drive trong broll.folderUrl. Làm theo broll.folderGuide, chỉ tải video cần dùng.':'',
-      cfg.videoSearch?'Tự tìm '+(speech?'cảnh minh họa':'video')+' trên TikTok và YouTube theo '+(cfg.videoSearch.query||'lời thoại và nội dung dự án')+'. Ưu tiên nhiều lượt xem và thích/tim. Kiểm tra và loại cảnh có chữ chèn trước khi dựng.':'',
+      cfg.videoSearch?'Tự tìm '+(speech?'cảnh minh họa':'video')+' '+searchSites(cfg.videoSearch.query)+' theo '+(cfg.videoSearch.query||'lời thoại và nội dung dự án')+'. Ưu tiên nhiều lượt xem và thích/tim. Kiểm tra và loại cảnh có chữ chèn trước khi dựng.':'',
       'Xuất MP4 '+(wide?'ngang 16:9':'dọc 9:16')+', '+quality+'p, '+(fit?'giữ trọn hình.':'cắt vừa khung.'),
       start||end?'Cắt từ '+start+' giây đến '+(end?end+' giây.':'hết video.'):'',
       'Giọng đọc: '+cfg.voice+'. '+(cfg.subtitles?'Đồng bộ phụ đề theo lời thoại.':'Không thêm phụ đề.'),

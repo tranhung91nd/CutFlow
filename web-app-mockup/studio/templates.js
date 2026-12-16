@@ -72,7 +72,7 @@ window.createTemplateLibrary=({el,openDialog,selected,isTalking,choose})=>{
         '<button class="cf-tile-art" data-play="'+s.index+'" aria-label="Xem mẫu '+s.name+'">'+
         '<img loading="lazy" alt="" src="'+s.poster+'"><span class="cf-play-demo"><i data-lucide="play"></i></span>'+
         (group===categories[0]&&s.group!==mode(s)?'<span class="cf-genre">'+s.group+'</span>':'')+'</button>'+
-        '<div class="cf-tile-name"><strong>'+s.name+'</strong><small>'+mode(s)+'</small></div>'+
+        '<div class="cf-tile-name"><strong>'+s.name+'</strong><small>Hợp với '+mode(s)+'</small></div>'+
         '<button class="cf-tile-use" aria-pressed="'+active+'" data-apply="'+s.index+'" aria-label="Dùng mẫu '+s.name+'">'+
         (active?'<i data-lucide="check"></i>Đang dùng':'Dùng mẫu này')+'</button></article>'
     }).join('')

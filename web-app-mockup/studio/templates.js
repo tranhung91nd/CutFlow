@@ -51,24 +51,38 @@ window.createTemplateLibrary=({el,openDialog,selected,isTalking,choose})=>{
   const categories=['Tất cả',...new Set(list.filter(s=>!s.reference).map(s=>s.group))]
   const reference=list.find(s=>s.reference)
   const mode=s=>(s.reference?isTalking():s.talking)?'Talking Head':'Video quảng cáo'
-  let group=categories[0],preview
+  let group=categories[0],preview,dragId=null
   filters.innerHTML=categories.map(c=>'<button>'+c+'</button>').join('')
+  const ORDER='cutflow.templateOrder'
+  const readOrder=()=>{try{return JSON.parse(localStorage.getItem(ORDER))||[]}catch{return []}}
+  const hint=document.createElement('div')
+  hint.className='cf-order-hint'
+  hint.innerHTML='Kéo thả mẫu để đưa mẫu bạn thích lên đầu. <button type="button">Về thứ tự mặc định</button>'
+  filters.after(hint)
+  const reset=hint.querySelector('button')
+  reset.onclick=()=>{try{localStorage.removeItem(ORDER)}catch{};draw()}
+  const featured=['noi-7-talking-head-neon','noi-8-talking-head-vfx','talking-head-v1','noi-5-hanta','noi-6-the-vang']
+  function sorted(items){
+    const current=selected(),saved=readOrder()
+    const priority=s=>s===current?0:s.group===current.group?1:s.talking===isTalking()?2:3
+    const rank=s=>priority(s)*100+(featured.includes(s.id)?featured.indexOf(s.id):s.index+featured.length)
+    const key=s=>{const i=saved.indexOf(s.id);return i<0?saved.length+rank(s):i}
+    return items.sort((a,b)=>key(a)-key(b))
+  }
 
   function draw(){
     const query=fold(search.value.trim())
     const matches=s=>fold([s.name,s.group,s.desc,s.id,mode(s)].join(' ')).includes(query)
     const items=list.filter(s=>!s.reference&&(group===categories[0]||s.group===group)&&matches(s))
     const current=selected()
-    const priority=s=>s===current?0:s.group===current.group?1:s.talking===isTalking()?2:3
-    const featured=['noi-7-talking-head-neon','noi-8-talking-head-vfx','talking-head-v1','noi-5-hanta','noi-6-the-vang']
-    const rank=s=>priority(s)*100+(featured.includes(s.id)?featured.indexOf(s.id):s.index+featured.length)
-    items.sort((a,b)=>rank(a)-rank(b))
+    sorted(items)
+    reset.hidden=!readOrder().length
     for(const button of filters.children)button.setAttribute('aria-pressed',button.textContent===group)
     el('reference-choice').hidden=group!==categories[0]||!matches(reference)
     el('empty-templates').hidden=!!items.length||!el('reference-choice').hidden
     catalog.innerHTML=items.map(s=>{
       const active=s===current
-      return '<article class="cf-tile'+(active?' chosen':'')+'">'+
+      return '<article class="cf-tile'+(active?' chosen':'')+'" draggable="true" data-id="'+s.id+'">'+
         '<button class="cf-tile-art" data-play="'+s.index+'" aria-label="Xem mẫu '+s.name+'">'+
         '<img loading="lazy" alt="" src="'+s.poster+'"><span class="cf-play-demo"><i data-lucide="play"></i></span>'+
         (group===categories[0]&&s.group!==mode(s)?'<span class="cf-genre">'+s.group+'</span>':'')+'</button>'+
@@ -77,8 +91,41 @@ window.createTemplateLibrary=({el,openDialog,selected,isTalking,choose})=>{
         (active?'<i data-lucide="check"></i>Đang dùng':'Dùng mẫu này')+'</button></article>'
     }).join('')
     globalThis.lucide?.createIcons({attrs:{width:16,height:16}})
-    el('template-scroll').scrollTop=0
   }
+  function unmark(){for(const t of catalog.querySelectorAll('.drop-before,.drop-after,.dragging'))t.classList.remove('drop-before','drop-after','dragging')}
+  catalog.ondragstart=e=>{
+    const tile=e.target.closest?.('.cf-tile')
+    if(!tile)return
+    dragId=tile.dataset.id
+    e.dataTransfer.effectAllowed='move'
+    e.dataTransfer.setData('text/plain',dragId)
+    tile.classList.add('dragging')
+  }
+  catalog.ondragover=e=>{
+    if(!dragId)return
+    e.preventDefault()
+    const tile=e.target.closest('.cf-tile')
+    for(const t of catalog.querySelectorAll('.drop-before,.drop-after'))t.classList.remove('drop-before','drop-after')
+    if(!tile||tile.dataset.id===dragId)return
+    const box=tile.getBoundingClientRect()
+    tile.classList.add(e.clientX>box.left+box.width/2?'drop-after':'drop-before')
+  }
+  catalog.ondrop=e=>{
+    e.preventDefault()
+    const tile=e.target.closest('.cf-tile')
+    const after=tile?.classList.contains('drop-after')
+    if(dragId&&tile&&tile.dataset.id!==dragId){
+      const order=sorted(list.filter(s=>!s.reference)).map(s=>s.id).filter(id=>id!==dragId)
+      order.splice(order.indexOf(tile.dataset.id)+(after?1:0),0,dragId)
+      try{localStorage.setItem(ORDER,JSON.stringify(order))}catch{}
+      const top=el('template-scroll').scrollTop
+      draw()
+      el('template-scroll').scrollTop=top
+    }
+    dragId=null
+    unmark()
+  }
+  catalog.ondragend=()=>{dragId=null;unmark()}
 
   function apply(s){
     if(demo.open)demo.close()
@@ -89,14 +136,15 @@ window.createTemplateLibrary=({el,openDialog,selected,isTalking,choose})=>{
     group=categories[0]
     search.value=''
     draw()
+    el('template-scroll').scrollTop=0
     openDialog('library')
     el('template-scroll').scrollTop=0
   }
   filters.onclick=e=>{
     const button=e.target.closest('button')
-    if(button){group=button.textContent;draw()}
+    if(button){group=button.textContent;draw();el('template-scroll').scrollTop=0}
   }
-  search.oninput=draw
+  search.oninput=()=>{draw();el('template-scroll').scrollTop=0}
   el('reference-choice').onclick=()=>apply(reference)
   const versions=el('neon-versions')
   function play(original){

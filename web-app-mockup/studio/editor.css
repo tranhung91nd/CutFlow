@@ -337,6 +337,13 @@
   & #cf-catalog{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 16px}
   & .cf-tile{border-radius:15px;border:1px solid var(--rule);display:flex;flex-direction:column;min-width:0;overflow:hidden;background:var(--paper);box-shadow:0 2px 6px #18143008}
   & .cf-tile.chosen{border-color:var(--violet);box-shadow:0 0 0 1px var(--violet)}
+  & .cf-tile[draggable=true]{cursor:grab}
+  & .cf-tile.dragging{opacity:.45}
+  & .cf-tile.drop-before{box-shadow:-4px 0 0 var(--violet)}
+  & .cf-tile.drop-after{box-shadow:4px 0 0 var(--violet)}
+  & .cf-order-hint{font-size:12.5px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  & .cf-order-hint button{color:var(--violet);font-weight:640;font-size:12.5px;padding:0}
+  & .cf-order-hint button[hidden]{display:none}
   & .cf-tile-art{background:#181828;display:grid;place-items:center;position:relative;aspect-ratio:2/3;width:100%;overflow:hidden}
   & .cf-tile-art:focus-visible{outline:3px solid white;outline-offset:-5px}
   & .cf-tile-art img{inset:0;position:absolute;height:100%;width:100%;object-fit:cover}

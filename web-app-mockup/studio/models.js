@@ -1,7 +1,6 @@
 window.createModelPicker = function(root, onChange) {
   const models = [
-    {id:'gpt-6.3-astra', name:'GPT-6.3 Astra', provider:'codex', initial:'medium'},
-    {id:'gpt-6.2-sol', name:'GPT-6.2 Sol', provider:'codex', initial:'low'},
+    {id:'gpt-6.2-sol', name:'GPT-6.2 Sol', provider:'codex', initial:'medium'},
     {id:'claude-opus-5-5', name:'Claude Opus 5.5', provider:'claude', initial:'medium'},
     {id:'claude-sonnet-5-5', name:'Claude Sonnet 5.5', provider:'claude', initial:'medium'}
   ]

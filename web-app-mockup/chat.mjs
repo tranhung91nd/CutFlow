@@ -4,7 +4,7 @@ import {createGemini} from './chat-gemini.mjs'
 import {mkdirSync} from 'node:fs'
 
 const models = new Map([
-  ['gpt-6.3-astra',createCodex],['gpt-6.2-sol',createCodex],
+  ['gpt-6.2-sol',createCodex],
   ['claude-opus-5-5',createClaude],['claude-sonnet-5-5',createClaude],
   ['gemini-4-neon',createGemini],['gemini-4-carbon',createGemini]
 ])

@@ -32,7 +32,7 @@ struct ModelChoice {
             flags = []
             return
         }
-        let models = name == "claude" ? ["claude-opus-5-5", "claude-sonnet-5-5"] : ["gpt-6.3-astra", "gpt-6.2-sol"]
+        let models = name == "claude" ? ["claude-opus-5-5", "claude-sonnet-5-5"] : ["gpt-6.2-sol"]
         guard let model = request["model"] as? String, models.contains(model) else {
             throw AdError("Mô hình không phù hợp với công cụ đã chọn.")
         }

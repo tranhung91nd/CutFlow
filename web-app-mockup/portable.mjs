@@ -4,6 +4,7 @@ import {pathToFileURL} from 'node:url'
 import {randomUUID} from 'node:crypto'
 import {execFile} from 'node:child_process'
 import {promisify} from 'node:util'
+import {writeAd} from './write-ad.mjs'
 
 const run=promisify(execFile)
 const clean=s=>String(s||'Video').normalize().replace(/[\x00-\x1f<>:"/\\|?*]/g,'-').slice(0,60).replace(/[. ]+$/,'')||'Video'
@@ -92,6 +93,7 @@ export function portableBridge(folder){
         await run(process.platform==='win32'?'explorer.exe':process.platform==='darwin'?'open':'xdg-open',[target])
         return true
       }
+      case 'writeAd':return writeAd(data)
       default:throw Error('Tính năng này cần bản macOS đầy đủ.')
     }
   }
